@@ -3,6 +3,7 @@
 // Protégée par CRON_SECRET : Vercel envoie « Authorization: Bearer <CRON_SECRET> ».
 import { timingSafeEqual } from "node:crypto";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { mettreEnQuarantaine } from "@/lib/quarantaine";
 
 function autorise(entete: string | null): boolean {
   const secret = process.env.CRON_SECRET;
@@ -33,5 +34,12 @@ export async function GET(request: Request) {
     return Response.json({ ok: false }, { status: 500 });
   }
 
-  return Response.json({ ok: true, dernier_passage: data.dernier_passage });
+  // Filet de sécurité : un document masqué ne doit plus avoir de fichier public
+  // (si la mise en quarantaine immédiate a échoué). Sans effet si c'est déjà fait.
+  const { data: masques } = await admin.from("documents")
+    .select("fichier_chemin, corrige_chemin, apercu_chemin").eq("statut", "masque").limit(100);
+  let quarantaine = 0;
+  for (const d of masques ?? []) quarantaine += await mettreEnQuarantaine(d);
+
+  return Response.json({ ok: true, dernier_passage: data.dernier_passage, fichiers_mis_en_quarantaine: quarantaine });
 }

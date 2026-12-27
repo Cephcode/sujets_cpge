@@ -4,6 +4,7 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { verifierAnnee } from "@/lib/annee";
+import { supprimerFichiers } from "@/lib/quarantaine";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const TYPES = ["concours_blanc", "ds", "dm", "interrogation"];
@@ -18,15 +19,21 @@ export async function supprimerDocument(id: string): Promise<{ erreur?: string }
   if (!moi) return { erreur: "Votre session a expiré. Reconnectez-vous." };
 
   const { data: doc } = await supabase.from("documents")
-    .select("fichier_chemin, corrige_chemin, apercu_chemin").eq("id", id).eq("auteur_id", moi).maybeSingle();
+    .select("statut, fichier_chemin, corrige_chemin, apercu_chemin").eq("id", id).eq("auteur_id", moi).maybeSingle();
   if (!doc) return { erreur: "Document introuvable." };
 
   const { data: supprime, error } = await supabase.from("documents").delete().eq("id", id).eq("auteur_id", moi).select("id");
   if (error || !supprime?.length) return { erreur: "La suppression a échoué. Réessayez." };
 
-  const fichiers = [doc.fichier_chemin, doc.corrige_chemin].filter(Boolean) as string[];
-  await supabase.storage.from("documents").remove(fichiers);
-  if (doc.apercu_chemin) await supabase.storage.from("apercus").remove([doc.apercu_chemin]);
+  if (doc.statut === "masque") {
+    // Fichiers en quarantaine (bucket privé) : seul le serveur peut les supprimer.
+    // La propriété du document a été vérifiée ci-dessus.
+    await supprimerFichiers(doc);
+  } else {
+    const fichiers = [doc.fichier_chemin, doc.corrige_chemin].filter(Boolean) as string[];
+    await supabase.storage.from("documents").remove(fichiers);
+    if (doc.apercu_chemin) await supabase.storage.from("apercus").remove([doc.apercu_chemin]);
+  }
   return {};
 }
 

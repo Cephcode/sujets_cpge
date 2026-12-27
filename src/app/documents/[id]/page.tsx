@@ -85,9 +85,9 @@ async function Fiche({ params }: { params: PageProps<"/documents/[id]">["params"
           <div className={`${ligne} border-b-0`}><dt className="text-texte-doux">Fichier</dt>
             <dd className="text-right font-semibold">PDF, {poids(doc.fichier_taille)}{doc.corrige_taille ? ` · corrigé ${poids(doc.corrige_taille)}` : ""}</dd></div>
         </dl>
-        <span className="inline-flex min-h-11 items-center text-[15px] font-medium text-alerte/60" title="Bientôt disponible">
-          Signaler ce document (bientôt)
-        </span>
+        <Link href={`/documents/${doc.id}/signaler`} className="inline-flex min-h-11 items-center text-[15px] font-medium text-alerte">
+          Signaler ce document
+        </Link>
       </div>
 
       <div className="sticky bottom-0 border-t border-bordure bg-white px-4 pt-3 pb-5">
