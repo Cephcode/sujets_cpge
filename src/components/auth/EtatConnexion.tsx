@@ -30,9 +30,14 @@ export async function EtatConnexion() {
         </Link>
       )}
       {etat.profilComplet && (
-        <Link href="/publier" className="self-start rounded-lg bg-vert px-5 py-3 font-semibold text-white">
-          Publier un document
-        </Link>
+        <div className="flex flex-wrap gap-3">
+          <Link href="/publier" className="rounded-lg bg-vert px-5 py-3 font-semibold text-white">
+            Publier un document
+          </Link>
+          <Link href="/mon-espace" className="rounded-lg border border-vert px-5 py-3 font-semibold text-vert">
+            Mon espace
+          </Link>
+        </div>
       )}
       <div className="flex flex-wrap items-center gap-3">
         <span className="text-texte-doux">

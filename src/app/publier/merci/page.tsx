@@ -14,7 +14,7 @@ export default function Merci() {
       </p>
       <div className="mt-2 flex flex-wrap gap-3">
         <Link href="/publier" className="rounded-lg bg-vert px-5 py-3 font-semibold text-white">Publier un autre document</Link>
-        <Link href="/" className="rounded-lg bg-vert-pale px-5 py-3 font-semibold text-vert">Accueil</Link>
+        <Link href="/mon-espace" className="rounded-lg bg-vert-pale px-5 py-3 font-semibold text-vert">Mon espace</Link>
       </div>
     </main>
   );

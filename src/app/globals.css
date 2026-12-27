@@ -25,6 +25,11 @@
   --color-fond-depot: #f9fbf9;  /* zone de dépôt de fichier */
   --color-fond-avertissement: #fffbf0; /* encadré « Vouliez-vous dire ? » */
   --color-alerte: #9a3412;      /* « Signaler », « Retirer » */
+  --color-alerte-pale: #fdeee3; /* fond du statut « Retiré » */
+  --color-info: #1f4e79;        /* statut « En ligne » */
+  --color-info-pale: #e5eef7;
+  --color-attente: #8a4b00;     /* statut « En attente de revue » */
+  --color-attente-pale: #fff3dc;
 }
 
 body {

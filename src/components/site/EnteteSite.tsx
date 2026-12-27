@@ -8,7 +8,12 @@ import { createClient } from "@/lib/supabase/server";
 async function LienCompte() {
   const supabase = await createClient();
   const { data } = await supabase.auth.getClaims();
-  if (data?.claims?.sub) return null;
+  if (data?.claims?.sub)
+    return (
+      <Link href="/mon-espace" className="flex h-10 items-center px-3 text-sm font-medium">
+        Mon espace
+      </Link>
+    );
   return (
     <Link href="/connexion" className="hidden h-10 items-center px-3.5 text-sm font-medium sm:flex">
       Se connecter
