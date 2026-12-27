@@ -3,7 +3,8 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { connection } from "next/server";
-import { createClient } from "@supabase/supabase-js";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
   title: "État du service | Sujets CPGE",
@@ -17,7 +18,6 @@ async function verifier(): Promise<Verification[]> {
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const publique = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-  const secrete = process.env.SUPABASE_SECRET_KEY;
   const resultats: Verification[] = [];
 
   let authOk = false;
@@ -32,10 +32,7 @@ async function verifier(): Promise<Verification[]> {
 
   let stockageOk = false;
   try {
-    const admin = createClient(url ?? "", secrete ?? "", {
-      auth: { persistSession: false, autoRefreshToken: false },
-    });
-    const { data, error } = await admin.storage.getBucket("documents");
+    const { data, error } = await createAdminClient().storage.getBucket("documents");
     stockageOk = !error && data?.public === true;
   } catch {}
   resultats.push({
@@ -46,21 +43,35 @@ async function verifier(): Promise<Verification[]> {
   return resultats;
 }
 
+// Indique seulement si une session est lue par le serveur, jamais de qui il s'agit.
+async function etatSession(): Promise<string> {
+  try {
+    const supabase = await createClient();
+    const { data } = await supabase.auth.getClaims();
+    return data?.claims?.sub ? "connecté" : "visiteur";
+  } catch {
+    return "erreur de lecture";
+  }
+}
+
 async function Resultats() {
-  const resultats = await verifier();
+  const [resultats, session] = await Promise.all([verifier(), etatSession()]);
   const toutOk = resultats.every((r) => r.ok);
   return (
     <>
       <ul className="space-y-2">
         {resultats.map((r) => (
           <li key={r.libelle} className="flex gap-3">
-            <span className={r.ok ? "font-semibold text-[#157A4B]" : "font-semibold text-red-700"}>
+            <span className={r.ok ? "font-semibold text-vert-moyen" : "font-semibold text-red-700"}>
               {r.ok ? "OK" : "Échec"}
             </span>
             <span>{r.libelle}</span>
           </li>
         ))}
       </ul>
+      <p className="mt-4">
+        Session lue par le serveur : <span data-session={session}>{session}</span>
+      </p>
       <p className="mt-6 font-semibold">
         {toutOk ? "Le site communique avec Supabase." : "Au moins une vérification a échoué."}
       </p>
@@ -70,8 +81,8 @@ async function Resultats() {
 
 export default function PageEtat() {
   return (
-    <main className="mx-auto max-w-xl p-6 text-[#12211B]">
-      <h1 className="mb-4 text-2xl font-bold text-[#0E5A3A]">État du service</h1>
+    <main className="mx-auto max-w-xl p-6 text-texte">
+      <h1 className="mb-4 text-2xl font-bold text-vert">État du service</h1>
       <Suspense fallback={<p>Vérification en cours…</p>}>
         <Resultats />
       </Suspense>

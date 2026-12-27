@@ -2,7 +2,7 @@
 // le projet Supabase gratuit ne soit pas mis en veille faute d'activité.
 // Protégée par CRON_SECRET : Vercel envoie « Authorization: Bearer <CRON_SECRET> ».
 import { timingSafeEqual } from "node:crypto";
-import { createClient } from "@supabase/supabase-js";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 function autorise(entete: string | null): boolean {
   const secret = process.env.CRON_SECRET;
@@ -17,11 +17,7 @@ export async function GET(request: Request) {
     return new Response("Non autorisé", { status: 401 });
   }
 
-  const admin = createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL ?? "",
-    process.env.SUPABASE_SECRET_KEY ?? "",
-    { auth: { persistSession: false, autoRefreshToken: false } },
-  );
+  const admin = createAdminClient();
 
   // Vraie lecture et écriture dans une table : compte comme activité du projet.
   const { data, error } = await admin
