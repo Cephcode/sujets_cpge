@@ -148,7 +148,9 @@ Serveurs lancés pour des tests : les arrêter par leur PID, jamais avec un `pki
 
 Vérifié dans la documentation (27/12/2026) : Supabase 1 Go de fichiers, 500 Mo de base, 5 Go de
 trafic par mois, 50 Mo par fichier, 2 projets gratuits actifs (déjà atteint : `Faso Immo` +
-`sujets_cpge` ; une pause serait pénible), pas de Smart CDN ni de purge du cache. Vercel Hobby :
+`sujets_cpge` ; une pause serait pénible), pas de Smart CDN ni de purge du cache, pas de
+protection contre les mots de passe divulgués (HaveIBeenPwned, offre Pro : l'avertissement
+`auth_leaked_password_protection` des advisors est donc attendu). Vercel Hobby :
 usage personnel et non commercial, crons une fois par jour (précision : l'heure), crons en
 production seulement ; les fonctions Vercel limitent la taille des requêtes, donc les fichiers
 partent directement du navigateur vers Supabase Storage.
