@@ -6,7 +6,7 @@ import { Logo } from "@/components/Logo";
 import { createClient } from "@/lib/supabase/server";
 import { compterAttente, roleConnecte } from "@/lib/moderation";
 
-async function LienCompte() {
+export async function LienCompte() {
   const supabase = await createClient();
   const { data } = await supabase.auth.getClaims();
   if (data?.claims?.sub) {
@@ -25,7 +25,7 @@ async function LienCompte() {
     );
   }
   return (
-    <Link href="/connexion" className="hidden h-10 items-center px-3.5 text-sm font-medium sm:flex">
+    <Link href="/connexion" className="flex h-10 items-center px-3 text-sm font-medium">
       Se connecter
     </Link>
   );

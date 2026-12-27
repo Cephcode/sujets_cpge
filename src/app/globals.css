@@ -33,6 +33,13 @@
   --color-attente-pale: #fff3dc;
 }
 
+/* Barre de navigation fixe en bas (téléphone) : laisse la place au pied de page. */
+@media (max-width: 1023px) {
+  body:has(.barre-du-bas) {
+    padding-bottom: 78px;
+  }
+}
+
 body {
   background: #ffffff;
   color: var(--color-texte);

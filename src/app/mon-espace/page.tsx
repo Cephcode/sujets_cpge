@@ -8,6 +8,7 @@ import { createClient } from "@/lib/supabase/server";
 import { lireEtatCompte } from "@/lib/compte";
 import { EnteteSite } from "@/components/site/EnteteSite";
 import { BoutonSupprimer } from "@/components/espace/BoutonSupprimer";
+import { BoutonDeconnexion } from "@/components/auth/BoutonDeconnexion";
 import { TYPES_EPREUVE } from "@/lib/documents";
 
 export const metadata: Metadata = { title: "Mon espace | Sujets CPGE" };
@@ -85,11 +86,14 @@ async function Contenu({ parametres }: { parametres: PageProps<"/mon-espace">["s
             </div>
           </div>
         </div>
-        {profil && (
-          <Link href="/mon-espace/profil" className="flex h-10 items-center rounded-lg border border-bordure-champ px-4 text-sm font-semibold text-vert">
-            Modifier mon profil
-          </Link>
-        )}
+        <div className="flex flex-wrap gap-2">
+          {profil && (
+            <Link href="/mon-espace/profil" className="flex h-10 items-center rounded-lg border border-bordure-champ px-4 text-sm font-semibold text-vert">
+              Modifier mon profil
+            </Link>
+          )}
+          <BoutonDeconnexion />
+        </div>
       </div>
 
       <div className="grid grid-cols-3 gap-3">

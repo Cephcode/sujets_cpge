@@ -7,6 +7,7 @@ import { createClient } from "@/lib/supabase/server";
 import { lireEtatCompte } from "@/lib/compte";
 import { cheminInterne } from "@/lib/navigation";
 import { FormulaireProfil, type OptionCpge } from "@/components/profil/FormulaireProfil";
+import { BoutonDeconnexion } from "@/components/auth/BoutonDeconnexion";
 
 export const metadata: Metadata = { title: "Votre profil d'élève | Sujets CPGE" };
 
@@ -79,10 +80,11 @@ export default function PageProfil({ searchParams }: PageProps<"/profil">) {
           </p>
         </div>
       </section>
-      <div className="mx-auto w-full max-w-md px-4 pt-6 pb-7">
+      <div className="mx-auto flex w-full max-w-md flex-col gap-6 px-4 pt-6 pb-7">
         <Suspense fallback={<p className="text-texte-doux">Chargement…</p>}>
           <Contenu parametres={searchParams} />
         </Suspense>
+        <div className="self-start"><BoutonDeconnexion /></div>
       </div>
     </main>
   );

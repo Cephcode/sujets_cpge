@@ -5,6 +5,7 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { compterAttente, roleConnecte } from "@/lib/moderation";
 import { EnteteSite } from "@/components/site/EnteteSite";
+import { BoutonDeconnexion } from "@/components/auth/BoutonDeconnexion";
 
 export const metadata: Metadata = { title: "Modération | Sujets CPGE", robots: { index: false } };
 
@@ -30,6 +31,7 @@ async function Menu() {
       <span className="mt-2 border-t border-white/15 px-3 pt-3 text-xs text-texte-sur-fonce">
         {r.role === "administrateur" ? "Administrateur" : "Modérateur"}
       </span>
+      <BoutonDeconnexion variante="sur-fonce" />
     </nav>
   );
 }

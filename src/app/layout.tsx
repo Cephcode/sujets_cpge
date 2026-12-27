@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Archivo } from "next/font/google";
 import "./globals.css";
+import { PiedDePage } from "@/components/site/PiedDePage";
 
 // Police de la maquette. Variable (graisses 100 à 900), sous-ensemble latin
 // (accents français inclus). Intégrée au site au build : aucune requête vers Google.
@@ -19,7 +20,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="fr" className={`${archivo.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <PiedDePage />
+      </body>
     </html>
   );
 }
