@@ -81,7 +81,7 @@ export default function Accueil() {
             <Link href="/parcourir?genre=sujet">Sujets complets</Link>
             <Link href="/parcourir?genre=exercice">Exercices par chapitre</Link>
           </nav>
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-2">
             <Suspense fallback={null}><LienCompte /></Suspense>
             <Link href="/publier" className="hidden h-11 items-center rounded-lg bg-vert px-5 font-semibold text-white lg:flex">Publier</Link>
           </div>

@@ -66,12 +66,15 @@ export function FormulaireIdentifiants({
         {enCours ? "Un instant…" : mode === "connexion" ? "Se connecter" : "Continuer"}
       </button>
 
-      <p className="text-center text-base text-texte-doux">
-        {mode === "connexion" ? "Pas encore de compte ? " : "Déjà inscrit ? "}
-        <Link href={lienAutre} className="font-semibold text-vert">
+      <div className="flex flex-col gap-2.5 border-t border-bordure pt-5">
+        <p className="text-center text-base text-texte-doux">
+          {mode === "connexion" ? "Pas encore de compte ?" : "Déjà inscrit ?"}
+        </p>
+        <Link href={lienAutre}
+          className="flex h-[54px] items-center justify-center rounded-lg border-2 border-vert bg-white text-[17px] font-semibold text-vert hover:bg-vert-pale">
           {mode === "connexion" ? "Créer un compte" : "Se connecter"}
         </Link>
-      </p>
+      </div>
       {mode === "connexion" && (
         <p className="text-center text-sm leading-snug text-texte-doux">
           Mot de passe oublié ? Le site n&apos;envoie pas d&apos;e-mail : demandez à un
