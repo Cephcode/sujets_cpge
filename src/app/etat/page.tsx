@@ -3,6 +3,8 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { connection } from "next/server";
+import { notFound } from "next/navigation";
+import { roleConnecte } from "@/lib/moderation";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 
@@ -55,6 +57,9 @@ async function etatSession(): Promise<string> {
 }
 
 async function Resultats() {
+  // Page de diagnostic réservée aux administrateurs (« Page introuvable » pour les autres).
+  const role = await roleConnecte(await createClient());
+  if (role?.role !== "administrateur") notFound();
   const [resultats, session] = await Promise.all([verifier(), etatSession()]);
   const toutOk = resultats.every((r) => r.ok);
   return (
