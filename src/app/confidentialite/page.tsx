@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 function Section({ titre, children }: { titre: string; children: React.ReactNode }) {
   return (
     <section className="mt-8">
-      <h2 className="text-xl font-bold text-[#0B3B2A]">{titre}</h2>
+      <h2 className="text-xl font-bold text-vert-fonce">{titre}</h2>
       <div className="mt-2 space-y-2 leading-relaxed">{children}</div>
     </section>
   );
@@ -23,20 +23,20 @@ function Section({ titre, children }: { titre: string; children: React.ReactNode
 
 export default function Confidentialite() {
   const mail = (
-    <a href={`mailto:${CONTACT}`} className="font-semibold text-[#0E5A3A] underline">
+    <a href={`mailto:${CONTACT}`} className="font-semibold text-vert underline">
       {CONTACT}
     </a>
   );
 
   return (
-    <main className="mx-auto w-full max-w-2xl p-6 pb-16 text-[#12211B]">
+    <main className="mx-auto w-full max-w-2xl p-6 pb-16 text-texte">
       <p>
-        <Link href="/" className="text-[#0E5A3A] underline">
+        <Link href="/" className="text-vert underline">
           Sujets CPGE
         </Link>
       </p>
-      <h1 className="mt-4 text-3xl font-bold text-[#0E5A3A]">Règles de confidentialité</h1>
-      <p className="mt-2 text-sm text-[#46564D]">Dernière mise à jour : 27 décembre 2026</p>
+      <h1 className="mt-4 text-3xl font-bold text-vert">Règles de confidentialité</h1>
+      <p className="mt-2 text-sm text-texte-doux">Dernière mise à jour : 27 décembre 2026</p>
 
       <Section titre="Qui gère le site">
         <p>
