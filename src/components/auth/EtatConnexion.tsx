@@ -29,6 +29,11 @@ export async function EtatConnexion() {
           Terminer mon inscription
         </Link>
       )}
+      {etat.profilComplet && (
+        <Link href="/publier" className="self-start rounded-lg bg-vert px-5 py-3 font-semibold text-white">
+          Publier un document
+        </Link>
+      )}
       <div className="flex flex-wrap items-center gap-3">
         <span className="text-texte-doux">
           Connecté{etat.email ? ` : ${etat.email}` : ""}

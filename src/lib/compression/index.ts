@@ -24,7 +24,9 @@ export type Resultat = {
 
 const TYPES_IMAGES = ["image/jpeg", "image/png", "image/webp"];
 
-export class ErreurCompression extends Error {}
+export class ErreurCompression extends Error {
+  name = "ErreurCompression";
+}
 
 function nouveauWorker() {
   return new Worker(new URL("./worker.ts", import.meta.url), { type: "module" });
