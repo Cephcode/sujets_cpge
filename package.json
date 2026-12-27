@@ -17,7 +17,8 @@
     "verifier:documents": "node --env-file=.env scripts/verifier-documents.mjs",
     "tester:publication": "node --env-file=.env scripts/tester-publication-navigateur.mjs",
     "verifier:parcourir": "node --env-file=.env scripts/verifier-parcourir.mjs",
-    "tester:espace": "node --env-file=.env scripts/tester-espace-navigateur.mjs"
+    "tester:espace": "node --env-file=.env scripts/tester-espace-navigateur.mjs",
+    "tester:signalements": "node --env-file=.env scripts/tester-signalements.mjs"
   },
   "dependencies": {
     "@cantoo/pdf-lib": "^2.11.1",
