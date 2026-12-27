@@ -82,8 +82,8 @@ de domaine. Supabase gratuit, nouvelles clés `sb_publishable_` / `sb_secret_`. 
 (confirmation de l'adresse désactivée, mot de passe 8 caractères minimum). Budget zéro.
 
 Fonctionnement :
-- Inscription : Google ou e-mail + mot de passe, puis profil élève obligatoire (CPGE, nom, prénom,
-  INE, niveau, charte). L'INE est privé : lisible par l'élève et les administrateurs seulement.
+- Inscription : Google ou e-mail + mot de passe, puis profil élève obligatoire (CPGE, filière, nom, prénom,
+  INE, charte ; le niveau découle de la filière). L'INE est privé : lisible par l'élève et les administrateurs seulement.
   Un INE ne sert qu'à un compte. Les rôles sont séparés du profil (un admin n'a pas besoin d'INE).
 - Document visible dès l'envoi, revu par les modérateurs dans la semaine. Un modérateur couvre les
   quatre CPGE (ignorer la colonne « Périmètre » de la maquette).
@@ -96,6 +96,11 @@ Fonctionnement :
   un bucket privé `quarantaine` ; le modérateur restaure ou supprime. Profil complet requis,
   1 signalement par élève et par document, pas sur son propre document.
 - **Compte supprimé** : ses documents et fichiers sont supprimés aussi.
+- **Filière obligatoire** à la publication (et dans le profil). EPO : MPSI, PCSI, BCPST 1 / MP, PC,
+  BCPST 2. 2iE : MP2I / MPI (à confirmer). INSUP : MPSI, BCPST 1 / MP, BCPST 2. MENAPLN : MPSI / MP.
+- **Chapitres** : pas de liste préétablie. Saisie avec suggestions (filtrage sur le téléphone,
+  sans accents) ; l'élève crée un chapitre après « Vouliez-vous dire ? » ; les nouveaux chapitres
+  sont « à vérifier » et les modérateurs peuvent les renommer ou les fusionner.
 - **Compression dans le navigateur** avant l'envoi, dans un Web Worker, chargée seulement sur la
   page Publier : Canvas/OffscreenCanvas, `@jsquash/jpeg` (à garder seulement si le gain mesuré le
   justifie), `@cantoo/pdf-lib`, `pdfjs-dist`. Un PDF avec du texte n'est jamais transformé en
