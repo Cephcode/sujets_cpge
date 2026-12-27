@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { cheminInterne, origineDuSite } from "@/lib/navigation";
+import { destinationApresConnexion } from "@/lib/compte";
 
 export type EtatFormulaire = { erreur?: string; email?: string };
 
@@ -44,7 +45,7 @@ export async function connexionEmail(_: EtatFormulaire, formData: FormData): Pro
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword({ email, password: motDePasse });
   if (error) return { erreur: messageErreur(error.code), email };
-  redirect(suivant);
+  redirect(await destinationApresConnexion(supabase, suivant));
 }
 
 export async function inscriptionEmail(_: EtatFormulaire, formData: FormData): Promise<EtatFormulaire> {
@@ -57,7 +58,8 @@ export async function inscriptionEmail(_: EtatFormulaire, formData: FormData): P
   if (error) return { erreur: messageErreur(error.code), email };
   // La confirmation de l'adresse est désactivée : la session est ouverte tout de suite.
   if (!data.session) return { erreur: messageErreur(undefined), email };
-  redirect(suivant);
+  // Nouveau compte : étape 2 de l'inscription (profil élève).
+  redirect(suivant === "/" ? "/profil" : `/profil?suivant=${encodeURIComponent(suivant)}`);
 }
 
 export async function connexionGoogle(formData: FormData) {

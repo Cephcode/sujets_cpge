@@ -2,14 +2,13 @@
 // À placer dans un <Suspense> : le reste de la page reste statique.
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
+import { lireEtatCompte } from "@/lib/compte";
 import { deconnexion } from "@/app/(auth)/actions";
 
 export async function EtatConnexion() {
-  const supabase = await createClient();
-  const { data } = await supabase.auth.getClaims();
-  const email = data?.claims?.email as string | undefined;
+  const etat = await lireEtatCompte(await createClient());
 
-  if (!data?.claims?.sub) {
+  if (!etat.connecte) {
     return (
       <div className="flex flex-wrap gap-3">
         <Link href="/connexion" className="rounded-lg bg-vert px-5 py-3 font-semibold text-white">
@@ -22,16 +21,25 @@ export async function EtatConnexion() {
     );
   }
 
+  const inscriptionInachevee = !etat.profilComplet && !etat.role;
   return (
-    <div className="flex flex-wrap items-center gap-3">
-      <span className="text-texte-doux">
-        Connecté{email ? ` : ${email}` : ""}
-      </span>
-      <form action={deconnexion}>
-        <button type="submit" className="rounded-lg bg-vert-pale px-5 py-3 font-semibold text-vert">
-          Se déconnecter
-        </button>
-      </form>
+    <div className="flex flex-col gap-3">
+      {inscriptionInachevee && (
+        <Link href="/profil" className="self-start rounded-lg bg-vert px-5 py-3 font-semibold text-white">
+          Terminer mon inscription
+        </Link>
+      )}
+      <div className="flex flex-wrap items-center gap-3">
+        <span className="text-texte-doux">
+          Connecté{etat.email ? ` : ${etat.email}` : ""}
+          {etat.role === "administrateur" ? " (administrateur)" : etat.role === "moderateur" ? " (modérateur)" : ""}
+        </span>
+        <form action={deconnexion}>
+          <button type="submit" className="rounded-lg bg-vert-pale px-5 py-3 font-semibold text-vert">
+            Se déconnecter
+          </button>
+        </form>
+      </div>
     </div>
   );
 }

@@ -15,9 +15,11 @@
   --color-texte: #12211b;
 
   /* Neutres repris de la maquette */
+  --color-texte-moyen: #33443b; /* textes secondaires sur fond vert pâle */
   --color-texte-doux: #46564d;  /* libellés, textes secondaires */
   --color-bordure: #dce4df;
   --color-bordure-champ: #9db3a6; /* contour des champs de formulaire */
+  --color-bordure-carte: #b8c6bd; /* contour des cartes à choisir (CPGE) */
   --color-texte-sur-fonce: #cfe5d8; /* texte secondaire sur fond vert foncé */
   --color-fond: #f5f7f4;        /* fond des écrans ordinateur */
   --color-alerte: #9a3412;      /* « Signaler », « Retirer » */
