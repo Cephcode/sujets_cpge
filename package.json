@@ -20,7 +20,9 @@
     "tester:espace": "node --env-file=.env scripts/tester-espace-navigateur.mjs",
     "tester:signalements": "node --env-file=.env scripts/tester-signalements.mjs",
     "tester:moderation": "node --env-file=.env scripts/tester-moderation.mjs",
-    "tester:administration": "node --env-file=.env scripts/tester-administration.mjs"
+    "tester:administration": "node --env-file=.env scripts/tester-administration.mjs",
+    "tester:tout": "bash scripts/tout-tester.sh",
+    "controle:qualite": "node --env-file=.env scripts/controle-qualite.mjs"
   },
   "dependencies": {
     "@cantoo/pdf-lib": "^2.11.1",

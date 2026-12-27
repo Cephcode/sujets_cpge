@@ -1,7 +1,8 @@
 // Vérifie que le serveur lit la session Supabase transmise par les cookies.
-// Crée un compte de test temporaire, le connecte comme le ferait le navigateur
-// (cookies @supabase/ssr), ouvre /etat avec puis sans ces cookies, puis supprime
-// le compte. N'affiche aucun jeton.
+// Crée un compte de test temporaire ADMINISTRATEUR (la page /etat leur est réservée
+// depuis l'étape 15), le connecte comme le ferait le navigateur (cookies
+// @supabase/ssr), ouvre /etat avec puis sans ces cookies, puis supprime le compte.
+// N'affiche aucun jeton.
 // Lancement : node --env-file=.env scripts/verifier-session.mjs [adresse du site]
 //   ex. node --env-file=.env scripts/verifier-session.mjs http://localhost:3000
 import { createServerClient } from "@supabase/ssr";
@@ -32,7 +33,8 @@ const verifier = (ok, libelle) => {
 async function sessionVue(cookie) {
   const r = await fetch(`${site}/etat`, { headers: cookie ? { cookie } : {} });
   const html = await r.text();
-  return { http: r.status, session: html.match(/data-session="([^"]+)"/)?.[1] ?? "introuvable" };
+  const introuvable = html.includes("Page introuvable");
+  return { http: r.status, session: html.match(/data-session="([^"]+)"/)?.[1] ?? (introuvable ? "page introuvable" : "?") };
 }
 
 let id = null;
@@ -42,6 +44,7 @@ try {
   const cree = await admin.auth.admin.createUser({ email, password, email_confirm: true });
   if (cree.error) throw new Error(`création du compte : ${cree.error.message}`);
   id = cree.data.user.id;
+  await admin.from("roles").insert({ user_id: id, role: "administrateur", attribue_par: null });
 
   const { error } = await supabase.auth.signInWithPassword({ email, password });
   if (error) throw new Error(`connexion : ${error.message}`);
@@ -52,10 +55,10 @@ try {
   verifier(avec.http === 200 && avec.session === "connecté", `avec les cookies, le serveur voit « ${avec.session} » (HTTP ${avec.http})`);
 
   const sans = await sessionVue(null);
-  verifier(sans.http === 200 && sans.session === "visiteur", `sans cookie, le serveur voit « ${sans.session} » (HTTP ${sans.http})`);
+  verifier(sans.session === "page introuvable", `sans cookie, /etat est fermé (« ${sans.session} »)`);
 
   const faux = await sessionVue([...jar.keys()].map((n) => `${n}=jeton-invalide`).join("; "));
-  verifier(faux.session === "visiteur", `avec des cookies falsifiés, le serveur voit « ${faux.session} »`);
+  verifier(faux.session === "page introuvable", `avec des cookies falsifiés, la session est refusée (« ${faux.session} »)`);
 } catch (e) {
   verifier(false, `erreur inattendue : ${e.message}`);
 } finally {
