@@ -97,7 +97,7 @@ Fonctionnement :
   1 signalement par élève et par document, pas sur son propre document.
 - **Compte supprimé** : ses documents et fichiers sont supprimés aussi.
 - **Filière obligatoire** à la publication (et dans le profil). EPO : MPSI, PCSI, BCPST 1 / MP, PC,
-  BCPST 2. 2iE : MP2I / MPI (à confirmer). INSUP : MPSI, BCPST 1 / MP, BCPST 2. MENAPLN : MPSI / MP.
+  BCPST 2. 2iE : MP2I / MPI. INSUP : MPSI, BCPST 1 / MP, BCPST 2. MENAPLN : MPSI / MP.
 - **Chapitres** : pas de liste préétablie. Saisie avec suggestions (filtrage sur le téléphone,
   sans accents) ; l'élève crée un chapitre après « Vouliez-vous dire ? » ; les nouveaux chapitres
   sont « à vérifier » et les modérateurs peuvent les renommer ou les fusionner.

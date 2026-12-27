@@ -71,7 +71,7 @@ migration :
 | CPGE | 1re année | 2e année |
 |---|---|---|
 | EPO | MPSI, PCSI, BCPST 1 | MP, PC, BCPST 2 |
-| 2iE | MP2I *(à confirmer)* | MPI *(à confirmer)* |
+| 2iE | MP2I | MPI |
 | INSUP La Salle | MPSI, BCPST 1 | MP, BCPST 2 |
 | CPGE du MENAPLN | MPSI | MP |
 
@@ -276,7 +276,7 @@ Chaque étape : code, vérification réelle, commit, puis push sur `staging`.
 1. **Format de l'INE** au Burkina Faso (longueur, lettres, chiffres) : pour refuser les erreurs de
    saisie. Étape 2.
 2. ~~Liste des chapitres~~ : tranché (créés par les élèves avec suggestions, vérifiés par les
-   modérateurs). **Filières de 2iE** (MP2I et MPI) : à confirmer avant la migration de l'étape 1.
+   modérateurs). Filières de 2iE confirmées : MP2I et MPI.
 3. **Années scolaires** proposées : depuis quelle année ? Étape 6.
 4. **Texte de la charte d'utilisation**. Étape 14.
 5. Un élève peut-il **modifier le fichier** d'un document déjà publié (nouveau fichier, ancien

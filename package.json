@@ -9,7 +9,8 @@
     "lint": "eslint",
     "verifier:supabase": "node --env-file=.env scripts/verifier-supabase.mjs",
     "verifier:stockage": "node --env-file=.env scripts/verifier-stockage.mjs",
-    "verifier:session": "node --env-file=.env scripts/verifier-session.mjs"
+    "verifier:session": "node --env-file=.env scripts/verifier-session.mjs",
+    "verifier:reference": "node --env-file=.env scripts/verifier-reference.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
