@@ -71,22 +71,27 @@ export default function Accueil() {
   return (
     <div className="flex flex-1 flex-col">
       <header className="bg-vert-pale lg:bg-white">
-        <div className="mx-auto flex h-[68px] max-w-6xl items-center justify-between gap-6 px-4 lg:h-[84px]">
-          <Link href="/" aria-label="Sujets CPGE, accueil"><Logo couleur="#0E5A3A" taille={40} /></Link>
+        {/* Ordinateur : trois colonnes (logo | rubriques | boutons), les rubriques
+            sont exactement au centre de la page, dans l'axe de la photo. */}
+        <div className="mx-auto flex h-[68px] max-w-6xl items-center justify-between gap-6 px-4 lg:grid lg:h-[84px] lg:grid-cols-[1fr_auto_1fr]">
+          <Link href="/" aria-label="Sujets CPGE, accueil" className="justify-self-start"><Logo couleur="#0E5A3A" taille={40} /></Link>
           <nav aria-label="Navigation principale" className="hidden gap-8 font-medium lg:flex">
             <Link href="/parcourir?genre=sujet">Sujets complets</Link>
             <Link href="/parcourir?genre=exercice">Exercices par chapitre</Link>
           </nav>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 justify-self-end">
             <Suspense fallback={null}><LienCompte /></Suspense>
             <Link href="/publier" className="hidden h-11 items-center rounded-lg bg-vert px-5 font-semibold text-white lg:flex">Publier</Link>
           </div>
         </div>
       </header>
 
-      <section className="bg-vert-pale lg:flex lg:items-stretch">
-        <div className="flex flex-col gap-3 px-4 pt-5 pb-7 lg:flex-[1_1_560px] lg:justify-center lg:gap-5 lg:py-20 lg:pr-14 lg:pl-[max(1rem,calc((100vw-72rem)/2+1rem))]">
-          <h1 className="entree max-w-3xl text-[33px] leading-[1.12] font-bold tracking-tight text-balance lg:text-[52px]">
+      {/* Ordinateur : texte et photo à parts égales, la photo commence au milieu de la page.
+          Le texte s'aligne sur le logo : la marge est calculée sur la largeur de la
+          section (100cqw), qui ne compte pas la barre de défilement, contrairement à 100vw. */}
+      <section className="@container bg-vert-pale lg:flex lg:items-stretch">
+        <div className="flex min-w-0 flex-col gap-3 px-4 pt-5 pb-7 lg:w-1/2 lg:flex-none lg:justify-center lg:gap-5 lg:py-20 lg:pr-14 lg:pl-[max(1rem,calc((100cqw-72rem)/2+1rem))]">
+          <h1 className="entree max-w-3xl text-[33px] leading-[1.12] font-bold tracking-tight text-balance lg:text-[clamp(36px,3.7vw,52px)]">
             Les sujets de prépa du Burkina, partagés par les élèves.
           </h1>
           <p className="entree text-base leading-normal text-texte-moyen [--delai:90ms] lg:max-w-xl lg:text-lg">
@@ -106,7 +111,7 @@ export default function Accueil() {
           <Suspense fallback={null}><RappelInscription /></Suspense>
         </div>
         {/* Photo de la maquette (72 heures des CPGE, scène de 2iE), accord du bureau. */}
-        <figure className="relative h-[226px] overflow-hidden bg-fond-photo lg:h-auto lg:min-h-[440px] lg:flex-[1_1_460px]">
+        <figure className="relative h-[226px] overflow-hidden bg-fond-photo lg:h-auto lg:min-h-[440px] lg:w-1/2 lg:flex-none">
           {/* eslint-disable-next-line @next/next/no-img-element -- deux tailles WebP préparées à l'avance (srcset) */}
           <img
             src="/accueil/eleves-72h-cpge-800.webp"
