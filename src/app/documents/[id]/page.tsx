@@ -94,7 +94,8 @@ async function Fiche({ params }: { params: PageProps<"/documents/[id]">["params"
         </Link>
       </div>
 
-      <div className="sticky bottom-0 border-t border-bordure bg-white px-4 pt-3 pb-5">
+      {/* Sur téléphone, juste au-dessus de la barre de navigation du bas. */}
+      <div className="sticky bottom-[var(--hauteur-barre)] border-t border-bordure bg-white px-4 pt-3 pb-3 lg:bottom-0 lg:pb-5">
         <div className="mx-auto flex max-w-xl gap-2.5">
           <a href={urlTelechargement(doc.fichier_chemin, nomTelechargement(doc.titre))}
             className="flex h-[54px] flex-1 items-center justify-center gap-2.5 rounded-lg bg-vert text-[17px] font-semibold text-white">

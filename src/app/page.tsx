@@ -67,10 +67,6 @@ async function AjoutsRecents() {
   );
 }
 
-const icone = (d: string) => (
-  <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
-);
-
 export default function Accueil() {
   return (
     <div className="flex flex-1 flex-col">
@@ -153,23 +149,6 @@ export default function Accueil() {
         <Chargement><AjoutsRecents /></Chargement>
       </section>
 
-      <nav aria-label="Navigation principale" className="barre-du-bas fixed inset-x-0 bottom-0 z-10 flex border-t border-bordure bg-white px-2 pb-3 lg:hidden">
-        <Link href="/" className="flex h-[62px] flex-1 flex-col items-center justify-center gap-1 text-xs font-semibold text-vert">{icone("M4 11 12 4l8 7v9H4z")}Accueil</Link>
-        <Link href="/parcourir" className="flex h-[62px] flex-1 flex-col items-center justify-center gap-1 text-xs font-medium text-texte-doux">
-          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-          Parcourir
-        </Link>
-        <Link href="/publier" className="flex h-[62px] flex-1 flex-col items-center justify-center gap-[3px] text-xs font-semibold text-texte">
-          <span className="flex h-7 w-[46px] items-center justify-center rounded-lg bg-jaune">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
-          </span>
-          Publier
-        </Link>
-        <Link href="/mon-espace" className="flex h-[62px] flex-1 flex-col items-center justify-center gap-1 text-xs font-medium text-texte-doux">
-          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></svg>
-          Mon espace
-        </Link>
-      </nav>
       <AnimationsAccueil />
     </div>
   );
