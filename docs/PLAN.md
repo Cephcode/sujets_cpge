@@ -1,6 +1,6 @@
 # Plan de développement : phase 2
 
-Statut : **proposition à valider par le responsable du projet**. Rien de ce document n'est appliqué. Le schéma et les
+Statut : **validé le 27/12/2026 par le responsable du projet**. Rien n'est encore appliqué : chaque migration sera montrée avant d'être appliquée. Le schéma et les
 règles RLS ci-dessous seront transformés en migrations une fois validés, étape par étape.
 
 Principes :
