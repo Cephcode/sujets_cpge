@@ -1,5 +1,7 @@
-// Page d'attente du setup : sera remplacée par l'accueil de la maquette en phase 2.
+// Page d'attente : sera remplacée par l'accueil de la maquette (phase 2, étape 14).
+import { Suspense } from "react";
 import Link from "next/link";
+import { EtatConnexion } from "@/components/auth/EtatConnexion";
 
 export default function Accueil() {
   return (
@@ -9,6 +11,11 @@ export default function Accueil() {
         Les sujets de devoirs, concours blancs et exercices des classes préparatoires du Burkina
         Faso, partagés par les élèves. Le site est en préparation.
       </p>
+      <div className="mt-8 min-h-12">
+        <Suspense fallback={null}>
+          <EtatConnexion />
+        </Suspense>
+      </div>
       <p className="mt-8">
         <Link href="/confidentialite" className="font-semibold text-vert underline">
           Règles de confidentialité
