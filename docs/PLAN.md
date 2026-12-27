@@ -282,7 +282,6 @@ Chaque étape : code, vérification réelle, commit, puis push sur `staging`.
    modérateurs). Filières de 2iE confirmées : MP2I et MPI.
 3. **Années scolaires** proposées : depuis quelle année ? Étape 6.
 4. **Texte de la charte d'utilisation**. Étape 14.
-5. Un élève peut-il **modifier le fichier** d'un document déjà publié (nouveau fichier, ancien
-   supprimé), ou seulement ses informations ? Étape 10.
-6. Faut-il conserver une trace des documents retirés (titre, motif) pour l'écran « Documents
-   retirés », et combien de temps ? Étape 12.
+5. ~~Modifier le fichier d'un document publié~~ : tranché, non (supprimer et republier).
+6. ~~Trace des documents retirés~~ : tranché le 27/12/2026, aucune trace (retirer = tout supprimer ;
+   l'écran « Documents retirés » de la maquette est abandonné).

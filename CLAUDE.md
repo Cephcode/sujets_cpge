@@ -96,6 +96,14 @@ Fonctionnement :
   un bucket privé `quarantaine` ; le modérateur restaure ou supprime. Profil complet requis,
   1 signalement par élève et par document, pas sur son propre document.
 - **Compte supprimé** : ses documents et fichiers sont supprimés aussi.
+- **Retirer un document (modérateur) = tout supprimer** (fiche et fichiers, décision du 27/12/2026) :
+  aucune trace gardée, l'auteur voit simplement le document disparaître de Mon espace. Le statut
+  `retire` existe en base mais n'est plus utilisé. Un élève ne peut pas remplacer le fichier d'un
+  document publié (il le supprime et republie).
+- **Modération** : `/moderation` (revue : valider / retirer), `/moderation/signalements` (masqués :
+  restaurer = fichiers remis en place, même lien ; retirer), `/moderation/chapitres` (valider,
+  renommer, fusionner). Un modérateur arrive sur `/moderation` à la connexion ; l'en-tête affiche
+  « Modération » et le nombre d'éléments en attente.
 - **Filière obligatoire** à la publication (et dans le profil). EPO : MPSI, PCSI, BCPST 1 / MP, PC,
   BCPST 2. 2iE : MP2I / MPI. INSUP : MPSI, BCPST 1 / MP, BCPST 2. MENAPLN : MPSI / MP.
 - **Chapitres** : pas de liste préétablie. Saisie avec suggestions (filtrage sur le téléphone,
