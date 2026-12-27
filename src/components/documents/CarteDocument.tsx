@@ -16,7 +16,7 @@ export function CarteDocument({ doc, cpge, filiere, chapitre }: {
         <span className="text-[11.5px] text-texte-doux">{doc.annee_scolaire}</span>
       </div>
       <div className="flex flex-col gap-1.5">
-        <Link href={`/documents/${doc.id}`} className="text-base leading-snug font-semibold">{doc.titre}</Link>
+        <Link href={`/documents/${doc.id}`} className="py-1 text-base leading-snug font-semibold">{doc.titre}</Link>
         <span className="text-[13px] text-texte-doux">{detail} · {filiere}</span>
       </div>
       <div className="flex items-center justify-between gap-3 border-t border-bordure pt-3.5">

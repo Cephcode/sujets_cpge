@@ -54,7 +54,7 @@ export default function PagePublier() {
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-8 px-4 pt-6 pb-16 lg:flex-row lg:items-start">
         <div className="flex min-w-0 flex-1 flex-col gap-5">
           <div className="flex flex-col gap-2">
-            <Link href="/" className="text-sm text-vert underline">Accueil</Link>
+            <Link href="/" className="inline-flex min-h-8 items-center self-start text-sm text-vert underline">Accueil</Link>
             <h1 className="text-[28px] font-bold tracking-tight lg:text-[32px]">Publier un document</h1>
             <p className="text-[15px] text-texte-doux">
               Votre CPGE est reprise de votre profil. Le document est visible dès sa publication.

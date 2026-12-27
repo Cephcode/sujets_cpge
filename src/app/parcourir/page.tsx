@@ -140,14 +140,14 @@ async function Resultats({ parametres }: { parametres: Promise<Params> }) {
       <aside className="rounded-xl border border-bordure bg-white p-5 lg:w-72 lg:flex-none">
         <details className="lg:hidden">
           <summary className="flex cursor-pointer items-center justify-between font-semibold">
-            Filtres <Link href={lien({}, { genre })} className="text-[13px] font-normal text-vert">Réinitialiser</Link>
+            Filtres <Link href={lien({}, { genre })} className="inline-flex min-h-8 items-center text-[13px] font-normal text-vert">Réinitialiser</Link>
           </summary>
           <div className="pt-5">{filtres}</div>
         </details>
         <div className="hidden flex-col gap-5 lg:flex">
           <div className="flex items-center justify-between">
             <span className="text-[15px] font-semibold">Filtres</span>
-            <Link href={lien({}, { genre })} className="text-[13px] text-vert">Réinitialiser</Link>
+            <Link href={lien({}, { genre })} className="inline-flex min-h-8 items-center text-[13px] text-vert">Réinitialiser</Link>
           </div>
           {filtres}
         </div>
@@ -223,7 +223,7 @@ export default function Parcourir({ searchParams }: PageProps<"/parcourir">) {
       <Suspense fallback={<EnteteSite />}><EnteteAvecRecherche parametres={searchParams} /></Suspense>
       <main className="mx-auto w-full max-w-6xl px-4 pt-6 pb-16">
         <nav aria-label="Fil d'Ariane" className="mb-5 flex gap-2 text-[13px] text-texte-doux">
-          <Link href="/">Accueil</Link><span>/</span><span className="text-texte">Parcourir</span>
+          <Link href="/" className="inline-flex min-h-8 items-center">Accueil</Link><span className="flex items-center">/</span><span className="flex items-center text-texte">Parcourir</span>
         </nav>
         <Suspense fallback={<p className="text-texte-doux">Chargement…</p>}>
           <Resultats parametres={searchParams} />

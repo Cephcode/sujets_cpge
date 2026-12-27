@@ -35,7 +35,7 @@ export default function Modifier({ params }: PageProps<"/mon-espace/documents/[i
     <div className="flex flex-1 flex-col bg-fond">
       <EnteteSite />
       <main className="mx-auto flex w-full max-w-3xl flex-col gap-5 px-4 pt-6 pb-16">
-        <Link href="/mon-espace" className="text-sm text-vert underline">Mon espace</Link>
+        <Link href="/mon-espace" className="inline-flex min-h-8 items-center self-start text-sm text-vert underline">Mon espace</Link>
         <h1 className="text-[28px] font-bold tracking-tight">Modifier le document</h1>
         <Suspense fallback={<p className="text-texte-doux">Chargement…</p>}>
           <Contenu params={params} />
