@@ -8,8 +8,10 @@ Principes :
 - Chaque étape est petite, se teste seule, et se termine par une vérification réelle et un commit.
 - Chaque migration est montrée avant `supabase db push`. Chaque table a ses règles RLS **et** un
   script de test des droits (comme `scripts/verifier-stockage.mjs`), qui nettoie ce qu'il crée.
-- Téléphone d'abord : on mesure le poids JavaScript de chaque page (objectif : page d'accueil et
-  Parcourir sous 100 Ko de JavaScript compressé, hors police).
+- Téléphone d'abord : on mesure le poids JavaScript de chaque page. Mesuré à l'étape 9 : le socle
+  Next.js 16 + React pèse environ 175 Ko compressés sur toutes les pages (même la page de
+  confidentialité), téléchargés une fois puis gardés en cache. Objectif révisé : ne rien ajouter
+  de lourd au-dessus (pas de Supabase ni de PDF.js hors de Publier), HTML des pages sous 20 Ko.
 
 ---
 
