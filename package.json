@@ -12,7 +12,8 @@
     "verifier:session": "node --env-file=.env scripts/verifier-session.mjs",
     "verifier:reference": "node --env-file=.env scripts/verifier-reference.mjs",
     "verifier:profils": "node --env-file=.env scripts/verifier-profils.mjs",
-    "verifier:connexion": "node --env-file=.env scripts/verifier-connexion.mjs"
+    "verifier:connexion": "node --env-file=.env scripts/verifier-connexion.mjs",
+    "verifier:inscription": "node --env-file=.env scripts/verifier-inscription.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

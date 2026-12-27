@@ -67,8 +67,8 @@ try {
   let r = await envoyer("/inscription", form, { email, mot_de_passe: "court" });
   verifier(r.html.includes("Mot de passe trop court") && !sessionPresente(), "mot de passe trop court refusé, avec message en français");
   r = await envoyer("/inscription", form, { email: email.toUpperCase(), mot_de_passe: motDePasse });
-  verifier([303, 307].includes(r.res.status) && r.res.headers.get("location")?.endsWith("/") && sessionPresente(),
-    "inscription réussie : session ouverte et retour à l'accueil, sans e-mail de confirmation", `HTTP ${r.res.status}`);
+  verifier([303, 307].includes(r.res.status) && r.res.headers.get("location") === "/profil" && sessionPresente(),
+    "inscription réussie : session ouverte sans e-mail de confirmation, puis étape 2 (/profil)", `HTTP ${r.res.status}`);
 
   // 2. L'accueil voit la session.
   p = await ouvrir("/");
@@ -96,8 +96,8 @@ try {
   r = await envoyer("/connexion", form, { email, mot_de_passe: "mauvais-mot-de-passe" });
   verifier(r.html.includes("Adresse e-mail ou mot de passe incorrect") && !sessionPresente(), "mauvais mot de passe refusé, avec message en français");
   r = await envoyer("/connexion", form, { email, mot_de_passe: motDePasse, suivant: "/confidentialite" });
-  verifier([303, 307].includes(r.res.status) && r.res.headers.get("location")?.endsWith("/confidentialite") && sessionPresente(),
-    "bonne connexion : session ouverte et retour à la page demandée", r.res.headers.get("location") ?? "");
+  verifier([303, 307].includes(r.res.status) && r.res.headers.get("location") === "/profil?suivant=%2Fconfidentialite" && sessionPresente(),
+    "bonne connexion : session ouverte ; sans profil, passage par /profil puis la page demandée", r.res.headers.get("location") ?? "");
   r = await envoyer("/connexion", form, { email, mot_de_passe: motDePasse, suivant: "https://pirate.example" });
   verifier(r.res.headers.get("location")?.startsWith("/") || r.res.headers.get("location")?.startsWith(site), "une adresse de retour extérieure est ignorée", r.res.headers.get("location") ?? "");
 
