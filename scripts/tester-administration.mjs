@@ -61,10 +61,10 @@ try {
     await attendreQue(`location.pathname !== "/connexion"`, 20000, "après connexion");
   };
   const deconnecter = async () => {
-    await aller("/");
-    await attendreQue(`document.body.innerText.includes("Se déconnecter")`, 15000, "accueil");
+    await aller("/mon-espace");
+    await attendreQue(`document.body.innerText.includes("Se déconnecter")`, 15000, "Mon espace");
     await cliquerTexte("button", "Se déconnecter");
-    await attendreQue(`document.body.innerText.includes("Se connecter")`, 15000, "déconnexion");
+    await attendreQue(`location.pathname === "/" && document.body.innerText.includes("Se connecter")`, 15000, "déconnexion");
   };
   const pret = async () => { await attendreQue(`document.readyState === "complete"`, 15000, "page prête"); await new Promise((r) => setTimeout(r, 1200)); };
   const chercher = async (q) => {

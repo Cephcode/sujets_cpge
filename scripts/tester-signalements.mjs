@@ -113,10 +113,10 @@ try {
 
   // --- Vue de l'auteur, puis suppression du document masqué
   await cliquerTexte("a", "Retour aux sujets").catch(() => {});
-  await aller("/");
-  await attendreQue(`document.body.innerText.includes("Se déconnecter")`, 15000, "accueil connecté");
+  await aller("/mon-espace");
+  await attendreQue(`document.body.innerText.includes("Se déconnecter")`, 15000, "Mon espace");
   await cliquerTexte("button", "Se déconnecter");
-  await attendreQue(`document.body.innerText.includes("Se connecter")`, 15000, "déconnexion");
+  await attendreQue(`location.pathname === "/" && document.body.innerText.includes("Se connecter")`, 15000, "déconnexion");
   await connecter(A);
   await aller("/mon-espace");
   await attendreQue(`document.body.innerText.includes("Mes documents")`, 15000, "Mon espace");

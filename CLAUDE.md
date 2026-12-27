@@ -172,6 +172,8 @@ veille (7 jours).
 
 ## À faire avant la mise en service
 
+- Faire valider la **charte d'utilisation** (`/charte`, projet rédigé le 27/12/2026) par le bureau des CPGE.
+
 - Remplacer « Le codeur fou » par un vrai responsable des données (ou le bureau des CPGE) dans
   `/confidentialite`, et faire relire la page (loi burkinabè sur les données personnelles).
 - Vérifier que le projet a droit à Vercel Hobby (usage non commercial).

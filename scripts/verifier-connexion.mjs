@@ -72,7 +72,8 @@ try {
 
   // 2. L'accueil voit la session.
   p = await ouvrir("/");
-  verifier(p.html.includes("Connecté") && p.html.includes(email), "l'accueil affiche « Connecté » avec l'adresse (en minuscules)");
+  // (la barre du bas affiche toujours « Mon espace » : on teste le lien « Se connecter » de l'en-tête)
+  verifier(!p.html.includes('href="/connexion"'), "l'accueil reconnaît la session (plus de lien « Se connecter »)");
 
   // 3. Le même e-mail ne peut pas être réinscrit.
   const sauvegarde = new Map(jar); jar.clear();
@@ -82,13 +83,13 @@ try {
   verifier(r.html.includes("Un compte existe déjà"), "réinscription avec la même adresse refusée, avec message clair");
   jar.clear(); for (const [k, v] of sauvegarde) jar.set(k, v);
 
-  // 4. Déconnexion depuis l'accueil.
-  p = await ouvrir("/");
+  // 4. Déconnexion (bouton de la page /profil : ce compte n'a pas encore de profil élève).
+  p = await ouvrir("/profil");
   form = formulaires(p.html).find((f) => f.texte.includes("Se déconnecter"));
-  r = await envoyer("/", form, {});
+  r = await envoyer("/profil", form, {});
   verifier(!sessionPresente(), "déconnexion : cookies de session effacés", `HTTP ${r.res.status}`);
   p = await ouvrir("/");
-  verifier(p.html.includes("Se connecter") && !p.html.includes("Connecté"), "l'accueil propose de nouveau « Se connecter »");
+  verifier(p.html.includes('href="/connexion"'), "l'accueil propose de nouveau « Se connecter »");
 
   // 5. Connexion : mauvais puis bon mot de passe.
   p = await ouvrir("/connexion");

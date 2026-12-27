@@ -50,7 +50,7 @@ try {
   verifier(page.res.status === 200 && form && logos && page.html.includes("Étape 2 sur 2"),
     "la page /profil affiche les 4 CPGE avec leurs logos, la filière et l'INE");
   r = await nav.ouvrir("/");
-  verifier(r.html.includes("Terminer mon inscription"), "l'accueil propose « Terminer mon inscription »");
+  verifier(r.html.includes("Terminez votre inscription"), "l'accueil propose « Terminez votre inscription »");
 
   // 4. Erreurs de saisie.
   const ine1 = ineFictif();
@@ -75,13 +75,13 @@ try {
   verifier(prof?.nom === "Kaboré" && prof?.cpge_id === "epo" && prof?.filiere_id === "mpsi" && priv?.ine === ine1,
     "en base : profil correct et INE nettoyé (N + 11 chiffres)");
   r = await nav.ouvrir("/");
-  verifier(!r.html.includes("Terminer mon inscription") && !r.html.includes(ine1), "l'accueil ne propose plus l'inscription et n'affiche jamais l'INE");
+  verifier(!r.html.includes("Terminez votre inscription") && !r.html.includes(ine1), "l'accueil ne propose plus l'inscription et n'affiche jamais l'INE");
   r = await nav.ouvrir("/profil");
   verifier(destination(r) === "/" || destination(r)?.endsWith(site + "/"), "/profil, une fois le profil complet, renvoie vers l'accueil", destination(r) ?? `HTTP ${r.res.status}`);
 
   // 6. Reconnexion : profil complet → accueil directement.
-  let p = await nav.ouvrir("/");
-  await nav.envoyer("/", nav.formulaires(p.html).find((f) => f.texte.includes("Se déconnecter")), {});
+  let p = await nav.ouvrir("/mon-espace");
+  await nav.envoyer("/mon-espace", nav.formulaires(p.html).find((f) => f.texte.includes("Se déconnecter")), {});
   p = await nav.ouvrir("/connexion");
   r = await nav.envoyer("/connexion", nav.formulaires(p.html).find((f) => "mot_de_passe" in f.champs), { email: email1, mot_de_passe: mdp });
   verifier(r.res.headers.get("location") === "/", "reconnexion d'un élève au profil complet : accueil directement", r.res.headers.get("location") ?? "");
@@ -94,8 +94,8 @@ try {
   ({ form } = await formulaireProfil(nav2));
   r = await nav2.envoyer("/profil", form, profilValide(ine1));
   verifier(r.html.includes("Cet INE est déjà utilisé par un autre compte"), "même INE refusé pour un second compte, sans révéler à qui il appartient");
-  p = await nav2.ouvrir("/");
-  await nav2.envoyer("/", nav2.formulaires(p.html).find((f) => f.texte.includes("Se déconnecter")), {});
+  p = await nav2.ouvrir("/profil");
+  await nav2.envoyer("/profil", nav2.formulaires(p.html).find((f) => f.texte.includes("Se déconnecter")), {});
   p = await nav2.ouvrir("/connexion");
   r = await nav2.envoyer("/connexion", nav2.formulaires(p.html).find((f) => "mot_de_passe" in f.champs), { email: email2, mot_de_passe: mdp });
   verifier(r.res.headers.get("location") === "/profil", "connexion d'un compte sans profil : renvoyé vers /profil", r.res.headers.get("location") ?? "");
