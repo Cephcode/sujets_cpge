@@ -11,7 +11,12 @@ export default function Accueil() {
         Les sujets de devoirs, concours blancs et exercices des classes préparatoires du Burkina
         Faso, partagés par les élèves. Le site est en préparation.
       </p>
-      <div className="mt-8 min-h-12">
+      <p className="mt-6">
+        <Link href="/parcourir" className="inline-flex rounded-lg border border-vert px-5 py-3 font-semibold text-vert">
+          Parcourir les sujets
+        </Link>
+      </p>
+      <div className="mt-6 min-h-12">
         <Suspense fallback={null}>
           <EtatConnexion />
         </Suspense>
