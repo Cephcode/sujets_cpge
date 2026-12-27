@@ -111,9 +111,11 @@ try {
   verifier(r.data?.length === 1 && r.data[0].attribue_par === comptes.d, "un administrateur nomme un modérateur (attribué par lui)", detail(r));
   r = await D.from("roles").delete().eq("user_id", comptes.b).select();
   verifier(r.data?.length === 1, "un administrateur retire un rôle", detail(r));
-  r = await A.rpc("est_moderateur");
-  const r2 = await M.rpc("est_moderateur"), r3 = await M.rpc("est_administrateur"), r4 = await D.rpc("est_administrateur");
-  verifier(r.data === false && r2.data === true && r3.data === false && r4.data === true, "fonctions de droits (élève, modérateur, administrateur)");
+  // Les fonctions de droits sont dans le schéma privé : pas appelables par l'API.
+  for (const f of ["est_moderateur", "est_administrateur", "profil_complet", "roles_garder_un_admin"]) {
+    const v = await visiteur.rpc(f), e = await A.rpc(f);
+    verifier(Boolean(v.error) && Boolean(e.error), `la fonction ${f} n'est pas appelable par l'API`, `${v.error?.code} / ${e.error?.code}`);
+  }
   const { count: nbAdmins } = await admin.from("roles").select("*", { count: "exact", head: true }).eq("role", "administrateur");
   if (nbAdmins === 1) {
     r = await D.from("roles").delete().eq("user_id", comptes.d).select();

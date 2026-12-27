@@ -115,19 +115,20 @@ create table public.roles (
   attribue_le  timestamptz not null default now()
 );
 
--- Fonctions utilisées par les règles RLS (security definer : lisent roles sans être bloquées).
-create function public.est_administrateur() returns boolean
+-- Fonctions utilisées par les règles RLS, dans le schéma « private » (non exposé par l'API),
+-- security definer : lisent roles sans être bloquées.
+create function private.est_administrateur() returns boolean
 language sql stable security definer set search_path = '' as $$
   select exists (select 1 from public.roles
                  where user_id = (select auth.uid()) and role = 'administrateur');
 $$;
 
-create function public.est_moderateur() returns boolean   -- vrai aussi pour un administrateur
+create function private.est_moderateur() returns boolean   -- vrai aussi pour un administrateur
 language sql stable security definer set search_path = '' as $$
   select exists (select 1 from public.roles where user_id = (select auth.uid()));
 $$;
 
-create function public.profil_complet() returns boolean
+create function private.profil_complet() returns boolean
 language sql stable security definer set search_path = '' as $$
   select exists (select 1 from public.profils_prives where id = (select auth.uid()));
 $$;
