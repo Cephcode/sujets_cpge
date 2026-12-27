@@ -26,6 +26,7 @@ async function Menu() {
       {lien("/moderation", "Revue de la semaine", n.revue)}
       {lien("/moderation/signalements", "Signalements", n.signalements, true)}
       {lien("/moderation/chapitres", "Chapitres à vérifier", n.chapitres)}
+      {r.role === "administrateur" && lien("/moderation/comptes", "Comptes et rôles", 0)}
       <span className="mt-2 border-t border-white/15 px-3 pt-3 text-xs text-texte-sur-fonce">
         {r.role === "administrateur" ? "Administrateur" : "Modérateur"}
       </span>

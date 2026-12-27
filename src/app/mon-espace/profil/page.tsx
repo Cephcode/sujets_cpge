@@ -7,6 +7,7 @@ import { createClient } from "@/lib/supabase/server";
 import { chargerReferences } from "@/lib/references";
 import { EnteteSite } from "@/components/site/EnteteSite";
 import { FormulaireProfilModifie } from "@/components/espace/FormulaireProfilModifie";
+import { ChangerMotDePasse } from "@/components/espace/ChangerMotDePasse";
 
 export const metadata: Metadata = { title: "Modifier mon profil | Sujets CPGE" };
 
@@ -15,13 +16,21 @@ async function Contenu() {
   const { data: session } = await supabase.auth.getClaims();
   const moi = session?.claims?.sub;
   if (!moi) redirect("/connexion?suivant=%2Fmon-espace%2Fprofil");
-  const [{ data: profil }, { data: prive }, { cpges }] = await Promise.all([
+  const [{ data: profil }, { data: prive }, { cpges }, { data: utilisateur }] = await Promise.all([
     supabase.from("profils").select("nom, prenom, cpge_id, filiere_id").eq("id", moi).maybeSingle(),
     supabase.from("profils_prives").select("ine").eq("id", moi).maybeSingle(),
     chargerReferences(supabase),
+    supabase.auth.getUser(),
   ]);
   if (!profil) redirect("/profil?suivant=%2Fmon-espace");
-  return <FormulaireProfilModifie profil={profil} cpges={cpges} ineMasque={prive?.ine ? `••••••${prive.ine.slice(-4)}` : "non renseigné"} />;
+  // Le mot de passe ne concerne que les comptes créés par e-mail (pas Google).
+  const parEmail = utilisateur.user?.identities?.some((i) => i.provider === "email");
+  return (
+    <>
+      <FormulaireProfilModifie profil={profil} cpges={cpges} ineMasque={prive?.ine ? `••••••${prive.ine.slice(-4)}` : "non renseigné"} />
+      {parEmail && <ChangerMotDePasse />}
+    </>
+  );
 }
 
 export default function ModifierProfil() {
