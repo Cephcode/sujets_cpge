@@ -1,6 +1,7 @@
 // Contrôle de la largeur sur téléphone : aucune page ne doit déborder sur le côté
 // (défilement horizontal ou contenu coupé) à 320, 360 et 390 px de large.
-// Crée un élève administrateur et deux documents de test, puis supprime tout.
+// Crée un élève administrateur, un administrateur sans profil (adresse e-mail très
+// longue) et deux documents de test (dont un titre sans espace), puis supprime tout.
 // Prérequis : `npm run build && npx next start -p 3131`.
 // Lancement : node --env-file=.env scripts/controle-largeur.mjs [http://localhost:3131]
 import { randomBytes, randomUUID } from "node:crypto";
@@ -66,13 +67,19 @@ try {
   fichiers.push(f1, f2);
   // Titres et chapitre longs : les cas qui font déborder.
   const { data: chap } = await eleve.from("chapitres").insert({ matiere_id: "physique", nom: "Électromagnétisme dans les milieux conducteurs et propagation" }).select("id").single();
-  const { data: d1 } = await eleve.from("documents").insert({ genre: "sujet", titre: "Concours blanc commun de thermodynamique industrielle et transferts thermiques",
+  const { data: d1 } = await eleve.from("documents").insert({ genre: "sujet", titre: "Concours_blanc_commun_thermodynamique_industrielle_INSUP_BCPST1_2025",
     cpge_id: "insup", filiere_id: "bcpst1", matiere_id: "physique", type_epreuve: "concours_blanc", annee_scolaire: "2025-2026",
     fichier_chemin: f1, fichier_taille: 4_812_000, fichier_pages: 12 }).select("id").single();
   let d2 = null;
   if (chap) ({ data: d2 } = await eleve.from("documents").insert({ genre: "exercice", titre: "Exercices corrigés sur les équations de Maxwell",
     cpge_id: "insup", filiere_id: "bcpst1", matiere_id: "physique", chapitre_id: chap.id, annee_scolaire: "2025-2026",
     fichier_chemin: f2, fichier_taille: 912_000, fichier_pages: 3 }).select("id").single());
+
+  // Administrateur sans profil élève : Mon espace affiche son adresse e-mail (très longue ici).
+  const email2 = `administration.bureau.des.classes.preparatoires.${randomBytes(3).toString("hex")}@example.com`;
+  const { data: cree2 } = await admin.auth.admin.createUser({ email: email2, password, email_confirm: true });
+  comptes.push(cree2.user.id);
+  await admin.from("roles").insert({ user_id: cree2.user.id, role: "administrateur", attribue_par: null });
 
   chrome = await lancerChrome(site);
   const publiques = ["/", "/parcourir", "/parcourir?genre=exercice&matiere=physique", `/documents/${d1?.id}`, ...(d2 ? [`/documents/${d2.id}`] : []),
@@ -104,14 +111,20 @@ try {
     console.log(`vu      ${chemin}`);
   }
   for (const c of publiques) await controler(c);
-  await chrome.cdp("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
-  await chrome.aller("/connexion");
-  await chrome.attendreQue(`!!document.querySelector('input[name="mot_de_passe"]')`, 15000, "connexion");
-  await chrome.remplir('input[name="email"]', email);
-  await chrome.remplir('input[name="mot_de_passe"]', password);
-  await chrome.cliquerTexte("button", "Se connecter");
-  await chrome.attendreQue(`location.pathname !== "/connexion"`, 20000, "connexion réussie");
+  async function connecter(adresse) {
+    await chrome.cdp("Network.clearBrowserCookies");
+    await chrome.cdp("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+    await chrome.aller("/connexion");
+    await chrome.attendreQue(`!!document.querySelector('input[name="mot_de_passe"]')`, 15000, "connexion");
+    await chrome.remplir('input[name="email"]', adresse);
+    await chrome.remplir('input[name="mot_de_passe"]', password);
+    await chrome.cliquerTexte("button", "Se connecter");
+    await chrome.attendreQue(`location.pathname !== "/connexion"`, 20000, "connexion réussie");
+  }
+  await connecter(email);
   for (const c of connectees) await controler(c);
+  await connecter(email2);
+  for (const c of ["/mon-espace", "/moderation/comptes?q=administration.bureau"]) await controler(c);
 } catch (e) {
   problemes++;
   console.log("ÉCHEC  erreur inattendue :", e.message);

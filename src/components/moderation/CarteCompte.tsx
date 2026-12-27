@@ -30,9 +30,9 @@ export function CarteCompte({ compte }: { compte: Compte }) {
   return (
     <article className="flex flex-col gap-3 rounded-xl border border-bordure bg-white p-4">
       <div className="flex flex-wrap items-start justify-between gap-2">
-        <div className="flex flex-col gap-0.5">
+        <div className="flex min-w-0 flex-col gap-0.5">
           <span className="font-semibold">{compte.nom ?? "Sans profil élève"}{compte.moi ? " (vous)" : ""}</span>
-          <span className="text-[13px] text-texte-doux">{compte.email} · {compte.parGoogle ? "Google" : ""}{compte.parGoogle && compte.parEmail ? " et " : ""}{compte.parEmail ? "e-mail" : ""}</span>
+          <span className="text-[13px] text-texte-doux wrap-anywhere">{compte.email} · {compte.parGoogle ? "Google" : ""}{compte.parGoogle && compte.parEmail ? " et " : ""}{compte.parEmail ? "e-mail" : ""}</span>
         </div>
         <div className="flex flex-wrap gap-1.5 text-xs">
           {compte.cpge && <span className="rounded bg-vert-pale px-2 py-0.5 text-vert">{compte.cpge}{compte.filiere ? ` · ${compte.filiere}` : ""}</span>}

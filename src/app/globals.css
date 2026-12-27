@@ -45,7 +45,10 @@
 }
 
 body {
-  overflow-wrap: break-word; /* un mot très long (adresse e-mail, lien) passe à la ligne */
+  /* Un mot plus long que la place disponible (adresse e-mail, lien, titre sans
+     espace) passe à la ligne au lieu de faire déborder la page, y compris dans
+     les rangées flexibles. */
+  overflow-wrap: anywhere;
   background: #ffffff;
   color: var(--color-texte);
   font-family: var(--font-sans);

@@ -23,7 +23,7 @@ function Section({ titre, children }: { titre: string; children: React.ReactNode
 
 export default function Confidentialite() {
   const mail = (
-    <a href={`mailto:${CONTACT}`} className="font-semibold text-vert underline">
+    <a href={`mailto:${CONTACT}`} className="font-semibold text-vert underline wrap-anywhere">
       {CONTACT}
     </a>
   );

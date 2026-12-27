@@ -73,10 +73,12 @@ async function Contenu({ parametres }: { parametres: PageProps<"/mon-espace">["s
       )}
 
       <div className="flex flex-wrap items-center justify-between gap-5">
-        <div className="flex items-center gap-4">
+        {/* min-w-0 et wrap-anywhere : une adresse e-mail (comptes sans profil élève)
+            n'a pas d'espace, elle doit pouvoir passer à la ligne n'importe où. */}
+        <div className="flex min-w-0 items-center gap-4">
           <span aria-hidden="true" className="flex h-16 w-16 flex-none items-center justify-center rounded-full bg-vert text-[22px] font-semibold text-white">{initiales}</span>
-          <div className="flex flex-col gap-1.5">
-            <h1 className="text-[26px] font-bold tracking-tight">{nom}</h1>
+          <div className="flex min-w-0 flex-col gap-1.5">
+            <h1 className={`font-bold tracking-tight wrap-anywhere ${profil ? "text-[26px]" : "text-xl"}`}>{nom}</h1>
             <div className="flex flex-wrap gap-1.5 text-xs">
               {profil && <span className="rounded bg-vert-pale px-2 py-0.5 text-vert">CPGE {cpge?.find((c) => c.id === profil.cpge_id)?.nom_court}</span>}
               {prive?.ine && <span className="rounded border border-bordure px-2 py-0.5 text-texte-moyen">INE ••••••{prive.ine.slice(-4)}</span>}
