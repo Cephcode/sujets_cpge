@@ -1,5 +1,7 @@
 // Vérifie le bucket "documents" et ses règles, puis nettoie tout ce qu'il a créé.
-// Crée deux comptes de test temporaires (@example.com) et un petit PDF, puis les supprime.
+// Crée deux comptes de test temporaires (@example.com) au profil complet (INE fictifs,
+// l'envoi de fichiers est réservé aux profils complets depuis l'étape 6) et un petit
+// PDF, puis les supprime.
 // Lancement : node --env-file=.env scripts/verifier-stockage.mjs
 import { createClient } from "@supabase/supabase-js";
 import { randomBytes, randomUUID } from "node:crypto";
@@ -37,6 +39,11 @@ async function creerEleve(lettre) {
   const client = createClient(url, pub, opts);
   const s = await client.auth.signInWithPassword({ email, password });
   if (s.error) throw new Error(`connexion du compte ${lettre} : ${s.error.message}`);
+  const ine = "N" + Array.from({ length: 11 }, () => Math.floor(Math.random() * 10)).join("");
+  const p = await client.rpc("enregistrer_profil", {
+    p_cpge: "epo", p_filiere: "mpsi", p_nom: "Test", p_prenom: lettre, p_ine: ine, p_charte: true,
+  });
+  if (p.error) throw new Error(`profil du compte ${lettre} : ${p.error.message}`);
   return client;
 }
 

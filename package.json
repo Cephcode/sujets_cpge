@@ -13,7 +13,8 @@
     "verifier:reference": "node --env-file=.env scripts/verifier-reference.mjs",
     "verifier:profils": "node --env-file=.env scripts/verifier-profils.mjs",
     "verifier:connexion": "node --env-file=.env scripts/verifier-connexion.mjs",
-    "verifier:inscription": "node --env-file=.env scripts/verifier-inscription.mjs"
+    "verifier:inscription": "node --env-file=.env scripts/verifier-inscription.mjs",
+    "verifier:documents": "node --env-file=.env scripts/verifier-documents.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
