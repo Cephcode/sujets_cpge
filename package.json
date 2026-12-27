@@ -14,7 +14,8 @@
     "verifier:profils": "node --env-file=.env scripts/verifier-profils.mjs",
     "verifier:connexion": "node --env-file=.env scripts/verifier-connexion.mjs",
     "verifier:inscription": "node --env-file=.env scripts/verifier-inscription.mjs",
-    "verifier:documents": "node --env-file=.env scripts/verifier-documents.mjs"
+    "verifier:documents": "node --env-file=.env scripts/verifier-documents.mjs",
+    "tester:publication": "node --env-file=.env scripts/tester-publication-navigateur.mjs"
   },
   "dependencies": {
     "@cantoo/pdf-lib": "^2.11.1",
