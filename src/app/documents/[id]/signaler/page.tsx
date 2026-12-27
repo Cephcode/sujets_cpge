@@ -1,5 +1,4 @@
 // Signaler un document : élève connecté au profil complet seulement.
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -8,6 +7,7 @@ import { lireEtatCompte } from "@/lib/compte";
 import { EnteteSite } from "@/components/site/EnteteSite";
 import { FormulaireSignalement } from "@/components/documents/FormulaireSignalement";
 import { MOTIFS } from "@/lib/signalements";
+import { Attente, Chargement } from "@/components/site/Chargement";
 
 export const metadata: Metadata = { title: "Signaler un document | Sujets CPGE", robots: { index: false } };
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -43,9 +43,9 @@ export default function Signaler({ params }: PageProps<"/documents/[id]/signaler
       <EnteteSite />
       <main className="mx-auto flex w-full max-w-2xl flex-col gap-4 px-4 pt-6 pb-16">
         <h1 className="text-[28px] font-bold tracking-tight">Signaler un document</h1>
-        <Suspense fallback={<p className="text-texte-doux">Chargement…</p>}>
+        <Chargement attente={<Attente forme="formulaire" />}>
           <Contenu params={params} />
-        </Suspense>
+        </Chargement>
       </main>
     </div>
   );

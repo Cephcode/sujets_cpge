@@ -27,7 +27,7 @@ Phase 1 (setup) terminée le 27/12/2026. Phase 2 (développement) : voir `docs/P
    officielle. Pour Next.js : lire `node_modules/next/dist/docs/` (voir AGENTS.md).
 9. Être honnête : un test échoue, le dire avec le message ; non vérifié, le dire.
 10. Parler en français. Code en anglais possible, tous les textes du site en français.
-    Dans les textes du site : pas de tirets longs, pas de dégradés, pas d'animations décoratives.
+    Dans les textes du site : pas de tirets longs, pas de dégradés. Animations : voir « Design ».
 
 ## Secrets
 
@@ -132,6 +132,15 @@ Fonctionnement :
 Photo de l'accueil : élèves aux « 72 heures des CPGE » (scène de 2iE), crédit « Inoova Studio ».
 Ajoutée au dépôt public le 27/12/2026 avec l'accord du responsable du projet (photo d'une activité
 du bureau, déjà publiée sur Facebook, accords obtenus). Versions WebP : `public/accueil/` (61 Ko et 141 Ko).
+
+Animations (demandées le 27/12/2026, « le site est rigide ») : natives et GSAP combinées.
+CSS natif pour le haut de l'accueil, le retour au toucher (`:active`) et les lignes grises
+d'attente (`Chargement` / `Attente` dans `src/components/site/Chargement.tsx`). `<ViewTransition>`
+de React : fondu entre rubriques (`src/app/template.tsx`) et arrivée du contenu des `<Suspense>`.
+GSAP 3.15.1 + ScrollTrigger (licence gratuite) **seulement sur l'accueil**, chargé après
+l'affichage (`AnimationsAccueil`, attributs `data-anim`), n'anime que ce qui est hors de l'écran.
+Tout est coupé si le téléphone demande moins d'animations (`prefers-reduced-motion`).
+Pas de crédit photo dans le pied de page (retiré à la demande du responsable du projet).
 
 Maquette (lien public) : https://claude.ai/artifact/TiYssRR2a5n6HbyZYcuhdP (pas de dossier local).
 Police Archivo. Couleurs : vert principal `#0E5A3A`, vert foncé `#0B3B2A`, vert moyen `#157A4B`,

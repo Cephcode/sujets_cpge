@@ -1,9 +1,10 @@
-// Tuiles « Choisir une matière » (maquette Accueil) : dessins fixes, sans animation.
+// Tuiles « Choisir une matière » (maquette Accueil). Au survol, le dessin se soulève ;
+// à l'arrivée, les tuiles montent en cascade (AnimationsAccueil).
 import Link from "next/link";
 
 const COURBE = "M24 167.5 L36 167.0 L48 166.1 L60 164.7 L72 162.4 L84 158.8 L96 153.6 L108 146.5 L120 137.2 L132 125.6 L144 112.2 L156 97.7 L168 83.0 L180 69.7 L192 58.9 L204 52.1 L216 50.0 L228 52.8 L240 60.2 L252 71.0 L264 83.9 L276 97.2 L288 109.3 L300 119.0 L312 125.5 L324 129.0 L336 130.0 L348 129.8 L360 129.8 L372 131.0 L384 134.1 L396 138.9 L408 144.8 L420 150.8";
 const BARRES = [[104, 138.9, 57.1], [132, 109.9, 86.1], [160, 76.1, 119.9], [188, 52.9, 143.1], [216, 53.7, 142.3], [244, 77.3, 118.7], [272, 107.5, 88.5], [300, 126.3, 69.7]];
-const dessin = "pointer-events-none absolute";
+const dessin = "pointer-events-none absolute transition-transform duration-500 ease-out group-hover:-translate-y-1 group-hover:scale-[1.04]";
 
 const TUILES = [
   {
@@ -14,7 +15,7 @@ const TUILES = [
         {BARRES.map(([x, y, h]) => <rect key={x} x={x} y={y} width="28" height={h} fill="rgba(143,201,168,0.16)" stroke="#8FC9A8" strokeWidth="1.2" />)}
         <path d="M12 196H428M24 212V14" stroke="#8FC9A8" strokeWidth="1.6" />
         <path d="m422 191 7 5-7 5M19 20l5-7 5 7" stroke="#8FC9A8" strokeWidth="1.6" />
-        <path d={COURBE} stroke="#F4C44E" strokeWidth="3.5" />
+        <path d={COURBE} stroke="#F4C44E" strokeWidth="3.5" data-anim="trace" />
       </svg>
     ),
   },
@@ -81,10 +82,10 @@ const TUILES = [
 
 export function TuilesMatieres() {
   return (
-    <div className="grid grid-cols-2 lg:grid-cols-4">
+    <div data-anim="groupe" className="grid grid-cols-2 lg:grid-cols-4">
       {TUILES.map((t) => (
         <Link key={t.id} href={`/parcourir?matiere=${t.id}`}
-          className={`relative overflow-hidden p-4 lg:min-h-[250px] lg:p-6 ${t.fond} ${t.large ? "col-span-2 h-52 lg:h-auto" : "h-40 lg:h-auto"}`}>
+          className={`group relative overflow-hidden p-4 active:brightness-95 lg:min-h-[250px] lg:p-6 ${t.fond} ${t.large ? "col-span-2 h-52 lg:h-auto" : "h-40 lg:h-auto"}`}>
           <span className="relative flex max-w-[230px] flex-col gap-2">
             <span className={`font-bold leading-tight ${t.large ? "text-[23px] lg:text-[26px]" : "text-[17px] lg:text-xl"}`}>{t.nom}</span>
             <span className={`hidden text-[15px] leading-snug lg:block ${t.texte}`}>{t.exemples}</span>

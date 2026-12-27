@@ -1,9 +1,9 @@
 // Chapitres créés par les élèves, à vérifier : valider, renommer ou fusionner.
-import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { roleConnecte } from "@/lib/moderation";
 import { LigneChapitre } from "@/components/moderation/LigneChapitre";
+import { Chargement } from "@/components/site/Chargement";
 
 async function Liste() {
   const supabase = await createClient();
@@ -40,5 +40,5 @@ async function Liste() {
 }
 
 export default function PageChapitres() {
-  return <Suspense fallback={<p className="text-texte-doux">Chargement…</p>}><Liste /></Suspense>;
+  return <Chargement><Liste /></Chargement>;
 }

@@ -7,8 +7,11 @@ import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import { LienCompte } from "@/components/site/EnteteSite";
 import { TuilesMatieres } from "@/components/accueil/TuilesMatieres";
+import { AnimationsAccueil } from "@/components/accueil/AnimationsAccueil";
+import { Chargement } from "@/components/site/Chargement";
 import { createClient } from "@/lib/supabase/server";
 import { lireEtatCompte } from "@/lib/compte";
+import { referencesPubliques } from "@/lib/references-publiques";
 import { TYPES_EPREUVE, nomTelechargement, urlTelechargement } from "@/lib/documents";
 
 const CPGE = [
@@ -32,17 +35,14 @@ async function RappelInscription() {
 
 async function AjoutsRecents() {
   const supabase = await createClient();
-  const { data } = await supabase.from("documents")
+  const [{ data }, { cpge, matieres }] = await Promise.all([supabase.from("documents")
     .select("id, genre, titre, cpge_id, matiere_id, type_epreuve, fichier_chemin")
-    .in("statut", ["publie", "valide"]).order("cree_le", { ascending: false }).limit(6);
+    .in("statut", ["publie", "valide"]).order("cree_le", { ascending: false }).limit(6), referencesPubliques()]);
   const docs = data ?? [];
   if (!docs.length)
     return <p className="py-6 text-texte-doux">Aucun document pour l&apos;instant. <Link href="/publier" className="font-semibold text-vert">Publiez le premier !</Link></p>;
-  const [{ data: cpge }, { data: matieres }] = await Promise.all([
-    supabase.from("cpge").select("id, nom_court"), supabase.from("matieres").select("id, nom"),
-  ]);
   return (
-    <div className="grid lg:grid-cols-2 lg:gap-x-14">
+    <div data-anim="groupe" className="grid lg:grid-cols-2 lg:gap-x-14">
       {docs.map((d) => (
         <div key={d.id} className="flex items-center gap-4 border-b border-bordure py-3.5 lg:py-[18px]">
           <svg width="48" height="62" viewBox="0 0 48 62" fill="none" strokeLinecap="round" aria-hidden="true" className="flex-none">
@@ -90,14 +90,14 @@ export default function Accueil() {
 
       <section className="bg-vert-pale lg:flex lg:items-stretch">
         <div className="flex flex-col gap-3 px-4 pt-5 pb-7 lg:flex-[1_1_560px] lg:justify-center lg:gap-5 lg:py-20 lg:pr-14 lg:pl-[max(1rem,calc((100vw-72rem)/2+1rem))]">
-          <h1 className="max-w-3xl text-[33px] leading-[1.12] font-bold tracking-tight text-balance lg:text-[52px]">
+          <h1 className="entree max-w-3xl text-[33px] leading-[1.12] font-bold tracking-tight text-balance lg:text-[52px]">
             Les sujets de prépa du Burkina, partagés par les élèves.
           </h1>
-          <p className="text-base leading-normal text-texte-moyen lg:max-w-xl lg:text-lg">
+          <p className="entree text-base leading-normal text-texte-moyen [--delai:90ms] lg:max-w-xl lg:text-lg">
             <span className="hidden lg:inline">Devoirs, concours blancs et exercices des quatre CPGE du pays. </span>
             Téléchargement libre, sans compte.
           </p>
-          <form action="/parcourir" role="search" className="mt-2 flex max-w-xl overflow-hidden rounded-[10px] border border-bordure-champ bg-white">
+          <form action="/parcourir" role="search" className="entree mt-2 flex [--delai:180ms] transition-shadow focus-within:shadow-[0_0_0_3px_#BFE3CB] max-w-xl overflow-hidden rounded-[10px] border border-bordure-champ bg-white">
             <label className="flex h-[54px] min-w-0 flex-1 items-center px-3.5 lg:h-[58px]">
               <span className="sr-only">Rechercher un sujet</span>
               <input type="search" name="q" placeholder="Un chapitre, une matière, un devoir" className="w-full bg-transparent text-base outline-none lg:text-[17px]" />
@@ -120,13 +120,14 @@ export default function Accueil() {
             height={933}
             alt="Élèves des CPGE réunis sur la scène de 2iE lors des 72 heures des CPGE"
             decoding="async"
-            className="absolute inset-0 h-[115%] w-full object-cover object-top saturate-[0.9]"
+            data-anim="profondeur"
+            className="entree-photo absolute inset-0 h-[115%] w-full object-cover object-top saturate-[0.9]"
           />
         </figure>
       </section>
 
       <section aria-label="Choisir son établissement" className="border-b border-bordure">
-        <div className="mx-auto grid max-w-6xl grid-cols-4 gap-1 px-3 py-5 lg:gap-0 lg:px-4 lg:py-0">
+        <div data-anim="groupe" className="mx-auto grid max-w-6xl grid-cols-4 gap-1 px-3 py-5 lg:gap-0 lg:px-4 lg:py-0">
           {CPGE.map((c, i) => (
             <Link key={c.id} href={`/parcourir?cpge=${c.id}`}
               className={`flex min-w-0 flex-col items-center gap-2 lg:flex-row lg:justify-center lg:gap-4 lg:py-6 ${i ? "lg:border-l lg:border-bordure" : ""}`}>
@@ -149,7 +150,7 @@ export default function Accueil() {
           <h2 className="text-2xl font-bold tracking-tight lg:text-[30px]">Ajoutés récemment</h2>
           <Link href="/parcourir" className="font-semibold text-vert">Tout voir</Link>
         </div>
-        <Suspense fallback={<p className="py-6 text-texte-doux">Chargement…</p>}><AjoutsRecents /></Suspense>
+        <Chargement><AjoutsRecents /></Chargement>
       </section>
 
       <nav aria-label="Navigation principale" className="barre-du-bas fixed inset-x-0 bottom-0 z-10 flex border-t border-bordure bg-white px-2 pb-3 lg:hidden">
@@ -169,6 +170,7 @@ export default function Accueil() {
           Mon espace
         </Link>
       </nav>
+      <AnimationsAccueil />
     </div>
   );
 }

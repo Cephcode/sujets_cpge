@@ -1,6 +1,5 @@
 // Mon espace (maquette Espace) : profil, compteurs, liste de ses documents avec
 // leur statut, modification et suppression.
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -10,6 +9,7 @@ import { EnteteSite } from "@/components/site/EnteteSite";
 import { BoutonSupprimer } from "@/components/espace/BoutonSupprimer";
 import { BoutonDeconnexion } from "@/components/auth/BoutonDeconnexion";
 import { TYPES_EPREUVE } from "@/lib/documents";
+import { Chargement } from "@/components/site/Chargement";
 
 export const metadata: Metadata = { title: "Mon espace | Sujets CPGE" };
 
@@ -176,9 +176,9 @@ export default function MonEspace({ searchParams }: PageProps<"/mon-espace">) {
     <div className="flex flex-1 flex-col bg-fond">
       <EnteteSite />
       <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 pt-8 pb-16">
-        <Suspense fallback={<p className="text-texte-doux">Chargement…</p>}>
+        <Chargement>
           <Contenu parametres={searchParams} />
-        </Suspense>
+        </Chargement>
       </main>
     </div>
   );

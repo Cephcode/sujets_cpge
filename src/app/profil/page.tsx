@@ -1,13 +1,14 @@
 // Étape 2 de l'inscription : profil élève (maquette MobileProfil).
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { lireEtatCompte } from "@/lib/compte";
 import { cheminInterne } from "@/lib/navigation";
+import { cpgesAvecFilieres } from "@/lib/references-publiques";
 import { FormulaireProfil, type OptionCpge } from "@/components/profil/FormulaireProfil";
 import { BoutonDeconnexion } from "@/components/auth/BoutonDeconnexion";
+import { Attente, Chargement } from "@/components/site/Chargement";
 
 export const metadata: Metadata = { title: "Votre profil d'élève | Sujets CPGE" };
 
@@ -28,20 +29,8 @@ async function Contenu({ parametres }: { parametres: PageProps<"/profil">["searc
   if (!etat.connecte) redirect(`/connexion?suivant=${encodeURIComponent("/profil")}`);
   if (etat.profilComplet) redirect(suivant);
 
-  const [{ data: cpge }, { data: filieres }, { data: liens }, { data: utilisateur }] = await Promise.all([
-    supabase.from("cpge").select("id, nom_court, ordre").order("ordre"),
-    supabase.from("filieres").select("id, nom, niveau, ordre").order("ordre"),
-    supabase.from("cpge_filieres").select("cpge_id, filiere_id"),
-    supabase.auth.getUser(),
-  ]);
-
-  const cpges: OptionCpge[] = (cpge ?? []).map((c) => ({
-    id: c.id,
-    nomCourt: c.nom_court,
-    filieres: (filieres ?? [])
-      .filter((f) => liens?.some((l) => l.cpge_id === c.id && l.filiere_id === f.id))
-      .map((f) => ({ id: f.id, nom: f.nom, niveau: f.niveau })),
-  }));
+  const [liste, { data: utilisateur }] = await Promise.all([cpgesAvecFilieres(), supabase.auth.getUser()]);
+  const cpges: OptionCpge[] = liste.map((c) => ({ id: c.id, nomCourt: c.nom_court, filieres: c.filieres }));
   const meta = utilisateur.user?.user_metadata ?? {};
   const { nom, prenom } = decouperNomComplet(meta.full_name ?? meta.name);
 
@@ -81,9 +70,9 @@ export default function PageProfil({ searchParams }: PageProps<"/profil">) {
         </div>
       </section>
       <div className="mx-auto flex w-full max-w-md flex-col gap-6 px-4 pt-6 pb-7">
-        <Suspense fallback={<p className="text-texte-doux">Chargement…</p>}>
+        <Chargement attente={<Attente forme="formulaire" />}>
           <Contenu parametres={searchParams} />
-        </Suspense>
+        </Chargement>
         <div className="self-start"><BoutonDeconnexion /></div>
       </div>
     </main>

@@ -1,5 +1,4 @@
 // Revue de la semaine : documents publiés pas encore vérifiés, à valider ou retirer.
-import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { roleConnecte } from "@/lib/moderation";
@@ -7,6 +6,7 @@ import { BoutonAction } from "@/components/moderation/BoutonAction";
 import { retirerDocument, validerDocument } from "./actions";
 import { TYPES_EPREUVE, urlFichier } from "@/lib/documents";
 import { MOTIFS } from "@/lib/signalements";
+import { Chargement } from "@/components/site/Chargement";
 
 const debutSemaine = () => {
   const d = new Date();
@@ -112,5 +112,5 @@ async function Revue({ parametres }: { parametres: PageProps<"/moderation">["sea
 }
 
 export default function PageRevue({ searchParams }: PageProps<"/moderation">) {
-  return <Suspense fallback={<p className="text-texte-doux">Chargement…</p>}><Revue parametres={searchParams} /></Suspense>;
+  return <Chargement><Revue parametres={searchParams} /></Chargement>;
 }

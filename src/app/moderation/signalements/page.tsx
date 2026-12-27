@@ -1,5 +1,4 @@
 // Documents masqués après signalements : restaurer (fichiers remis en place) ou retirer.
-import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -7,6 +6,7 @@ import { roleConnecte } from "@/lib/moderation";
 import { BoutonAction } from "@/components/moderation/BoutonAction";
 import { restaurerDocument, retirerDocument } from "../actions";
 import { MOTIFS } from "@/lib/signalements";
+import { Chargement } from "@/components/site/Chargement";
 
 async function Liste() {
   const supabase = await createClient();
@@ -69,5 +69,5 @@ async function Liste() {
 }
 
 export default function PageSignalements() {
-  return <Suspense fallback={<p className="text-texte-doux">Chargement…</p>}><Liste /></Suspense>;
+  return <Chargement><Liste /></Chargement>;
 }

@@ -1,33 +1,37 @@
 // Fiche d'un document (maquette MobileSujet) : vignette, informations,
 // téléchargement du sujet et du corrigé. Aucun PDF.js : la vignette suffit.
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { referencesPubliques } from "@/lib/references-publiques";
 import { BoutonPartager } from "@/components/documents/BoutonPartager";
 import {
   COLONNES_PUBLIQUES, TYPES_EPREUVE, nomTelechargement, poids, urlApercu, urlFichier, urlTelechargement,
   type DocumentPublic,
 } from "@/lib/documents";
+import { Attente, Chargement } from "@/components/site/Chargement";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
 async function chargerDocument(id: string) {
   if (!UUID.test(id)) return null;
   const supabase = await createClient();
-  const { data } = await supabase.from("documents").select(COLONNES_PUBLIQUES)
-    .eq("id", id).in("statut", ["publie", "valide"]).maybeSingle();
-  if (!data) return null;
-  const doc = data as unknown as DocumentPublic;
-  const [cpge, filiere, matiere, chapitre] = await Promise.all([
-    supabase.from("cpge").select("nom, nom_court").eq("id", doc.cpge_id).single(),
-    supabase.from("filieres").select("nom, niveau").eq("id", doc.filiere_id).single(),
-    supabase.from("matieres").select("nom").eq("id", doc.matiere_id).single(),
-    doc.chapitre_id ? supabase.from("chapitres").select("nom").eq("id", doc.chapitre_id).single() : Promise.resolve({ data: null }),
+  const [{ data }, ref] = await Promise.all([
+    supabase.from("documents").select(`${COLONNES_PUBLIQUES}, chapitre:chapitres(nom)`)
+      .eq("id", id).in("statut", ["publie", "valide"]).maybeSingle(),
+    referencesPubliques(),
   ]);
-  return { doc, cpge: cpge.data, filiere: filiere.data, matiere: matiere.data, chapitre: chapitre.data };
+  if (!data) return null;
+  const { chapitre, ...reste } = data as unknown as DocumentPublic & { chapitre: { nom: string } | null };
+  const doc = reste as DocumentPublic;
+  return {
+    doc, chapitre,
+    cpge: ref.cpge.find((c) => c.id === doc.cpge_id) ?? null,
+    filiere: ref.filieres.find((f) => f.id === doc.filiere_id) ?? null,
+    matiere: ref.matieres.find((m) => m.id === doc.matiere_id) ?? null,
+  };
 }
 
 export async function generateMetadata({ params }: PageProps<"/documents/[id]">): Promise<Metadata> {
@@ -112,8 +116,8 @@ async function Fiche({ params }: { params: PageProps<"/documents/[id]">["params"
 
 export default function PageDocument({ params }: PageProps<"/documents/[id]">) {
   return (
-    <Suspense fallback={<p className="p-6 text-texte-doux">Chargement…</p>}>
+    <Chargement attente={<Attente className="p-6" />}>
       <Fiche params={params} />
-    </Suspense>
+    </Chargement>
   );
 }

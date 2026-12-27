@@ -1,11 +1,12 @@
 // Page Publier : réservée aux élèves au profil complet.
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { lireEtatCompte } from "@/lib/compte";
-import { FormulairePublication, type CpgeAvecFilieres } from "@/components/publier/FormulairePublication";
+import { chargerReferences } from "@/lib/references";
+import { FormulairePublication } from "@/components/publier/FormulairePublication";
+import { Attente, Chargement } from "@/components/site/Chargement";
 
 export const metadata: Metadata = { title: "Publier un document | Sujets CPGE" };
 
@@ -23,25 +24,15 @@ async function Contenu() {
     );
   }
 
-  const [{ data: profil }, { data: cpge }, { data: filieres }, { data: liens }, { data: matieres }] = await Promise.all([
+  const [{ data: profil }, { cpges, matieres }] = await Promise.all([
     supabase.from("profils").select("cpge_id, filiere_id").eq("id", etat.userId!).single(),
-    supabase.from("cpge").select("id, nom, ordre").order("ordre"),
-    supabase.from("filieres").select("id, nom, niveau, ordre").order("ordre"),
-    supabase.from("cpge_filieres").select("cpge_id, filiere_id"),
-    supabase.from("matieres").select("id, nom, ordre").order("ordre"),
+    chargerReferences(),
   ]);
-  const cpges: CpgeAvecFilieres[] = (cpge ?? []).map((c) => ({
-    id: c.id,
-    nom: c.nom,
-    filieres: (filieres ?? [])
-      .filter((f) => liens?.some((l) => l.cpge_id === c.id && l.filiere_id === f.id))
-      .map((f) => ({ id: f.id, nom: f.nom, niveau: f.niveau })),
-  }));
 
   return (
     <FormulairePublication
       cpges={cpges}
-      matieres={(matieres ?? []).map((m) => ({ id: m.id, nom: m.nom }))}
+      matieres={matieres}
       cpgeProfil={profil?.cpge_id ?? cpges[0]?.id ?? ""}
       filiereProfil={profil?.filiere_id ?? ""}
     />
@@ -60,9 +51,9 @@ export default function PagePublier() {
               Votre CPGE est reprise de votre profil. Le document est visible dès sa publication.
             </p>
           </div>
-          <Suspense fallback={<p className="text-texte-doux">Chargement…</p>}>
+          <Chargement attente={<Attente forme="formulaire" />}>
             <Contenu />
-          </Suspense>
+          </Chargement>
         </div>
         <aside className="flex flex-col gap-4 lg:w-80 lg:flex-none">
           <div className="flex flex-col gap-3 rounded-xl bg-vert-fonce p-5 text-texte-sur-fonce">

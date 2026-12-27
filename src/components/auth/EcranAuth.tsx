@@ -1,9 +1,9 @@
 // Écran commun à /connexion et /inscription : en-tête, Google, séparateur, formulaire.
-import { Suspense } from "react";
 import { EnteteAuth } from "@/components/auth/EnteteAuth";
 import { BoutonGoogle } from "@/components/auth/BoutonGoogle";
 import { FormulaireIdentifiants } from "@/components/auth/FormulaireIdentifiants";
 import { cheminInterne } from "@/lib/navigation";
+import { Attente, Chargement } from "@/components/site/Chargement";
 
 type Parametres = Promise<Record<string, string | string[] | undefined>>;
 
@@ -44,9 +44,9 @@ export function EcranAuth({
         sousTitre="Il sert uniquement à publier. Pour télécharger, vous n'en avez pas besoin."
       />
       <div className="mx-auto flex w-full max-w-md flex-col gap-5 px-4 pt-6 pb-7">
-        <Suspense fallback={<p className="text-texte-doux">Chargement…</p>}>
+        <Chargement attente={<Attente forme="formulaire" />}>
           <Contenu mode={mode} parametres={parametres} />
-        </Suspense>
+        </Chargement>
       </div>
     </main>
   );

@@ -1,12 +1,12 @@
 // Comptes et rôles (administrateurs seulement) : recherche par nom, e-mail ou INE ;
 // sans recherche, l'équipe de modération actuelle.
-import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import type { User } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { roleConnecte } from "@/lib/moderation";
 import { CarteCompte, type Compte } from "@/components/moderation/CarteCompte";
+import { Chargement } from "@/components/site/Chargement";
 
 const MAX = 20;
 
@@ -93,7 +93,7 @@ export default function PageComptes({ searchParams }: PageProps<"/moderation/com
         <h1 className="text-[28px] font-bold tracking-tight">Comptes et rôles</h1>
         <p className="text-[15px] text-texte-doux">Nommer les modérateurs, réinitialiser un mot de passe, corriger un INE, supprimer un compte.</p>
       </div>
-      <Suspense fallback={<p className="text-texte-doux">Chargement…</p>}><Liste parametres={searchParams} /></Suspense>
+      <Chargement><Liste parametres={searchParams} /></Chargement>
     </>
   );
 }

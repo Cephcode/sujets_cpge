@@ -5,9 +5,11 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
+import { referencesPubliques } from "@/lib/references-publiques";
 import { EnteteSite } from "@/components/site/EnteteSite";
 import { CarteDocument } from "@/components/documents/CarteDocument";
 import { COLONNES_PUBLIQUES, normaliser, type DocumentPublic } from "@/lib/documents";
+import { Chargement } from "@/components/site/Chargement";
 
 export const metadata: Metadata = { title: "Parcourir les sujets | Sujets CPGE" };
 
@@ -41,23 +43,21 @@ async function Resultats({ parametres }: { parametres: Promise<Params> }) {
   const page = Math.max(1, Number(un(p.page)) || 1);
 
   const supabase = await createClient();
-  const [{ data: cpge }, { data: filieres }, { data: matieres }, { data: annees }, chapitresRes] = await Promise.all([
-    supabase.from("cpge").select("id, nom, nom_court, ordre").order("ordre"),
-    supabase.from("filieres").select("id, nom, niveau, ordre").order("ordre"),
-    supabase.from("matieres").select("id, nom, ordre").order("ordre"),
+  const [{ cpge, filieres, matieres }, { data: annees }, chapitresRes] = await Promise.all([
+    referencesPubliques(),
     supabase.rpc("annees_publiees"),
     genre === "exercice" && matiere ? supabase.rpc("chapitres_avec_compte", { p_matiere: matiere }) : Promise.resolve({ data: [] }),
   ]);
   const pastilles = (chapitresRes.data ?? []) as { id: string; nom: string; nb: number }[];
 
   // Documents en ligne seulement (un auteur voit aussi les siens retirés : on les exclut ici).
-  let requete = supabase.from("documents").select(COLONNES_PUBLIQUES, { count: "exact" })
+  let requete = supabase.from("documents").select(`${COLONNES_PUBLIQUES}, chapitre:chapitres(nom)`, { count: "exact" })
     .in("statut", ["publie", "valide"]).eq("genre", genre);
   if (matiere) requete = requete.eq("matiere_id", matiere);
   if (genre === "exercice" && chapitre) requete = requete.eq("chapitre_id", chapitre);
   if (cpges.length) requete = requete.in("cpge_id", cpges);
   if (niveaux.length === 1)
-    requete = requete.in("filiere_id", (filieres ?? []).filter((f) => String(f.niveau) === niveaux[0]).map((f) => f.id));
+    requete = requete.in("filiere_id", filieres.filter((f) => String(f.niveau) === niveaux[0]).map((f) => f.id));
   if (annee) requete = requete.eq("annee_scolaire", annee);
   if (avecCorrige) requete = requete.not("corrige_chemin", "is", null);
   if (q) requete = requete.ilike("titre_normalise", `%${normaliser(q).replace(/[%_\\]/g, (c) => `\\${c}`)}%`);
@@ -65,22 +65,17 @@ async function Resultats({ parametres }: { parametres: Promise<Params> }) {
     ? requete.order("annee_scolaire", { ascending: false }).order("cree_le", { ascending: false })
     : requete.order("cree_le", { ascending: false });
   const { data, count, error } = await requete.range((page - 1) * PAR_PAGE, page * PAR_PAGE - 1);
-  const docs = (data ?? []) as unknown as DocumentPublic[];
+  const docs = (data ?? []) as unknown as (DocumentPublic & { chapitre: { nom: string } | null })[];
   const total = count ?? 0;
   const pages = Math.max(1, Math.ceil(total / PAR_PAGE));
 
-  // Noms des chapitres des exercices affichés.
-  const idsChapitres = [...new Set(docs.map((d) => d.chapitre_id).filter(Boolean))] as string[];
-  const { data: nomsChapitres } = idsChapitres.length
-    ? await supabase.from("chapitres").select("id, nom").in("id", idsChapitres)
-    : { data: [] };
 
-  const nomCpge = (id: string) => cpge?.find((c) => c.id === id)?.nom_court ?? id;
+  const nomCpge = (id: string) => cpge.find((c) => c.id === id)?.nom_court ?? id;
   const nomFiliere = (id: string) => {
-    const f = filieres?.find((x) => x.id === id);
+    const f = filieres.find((x) => x.id === id);
     return f ? `${f.nom}, ${f.niveau === 1 ? "1re année" : "2e année"}` : id;
   };
-  const titreMatiere = matieres?.find((m) => m.id === matiere)?.nom ?? "Tous les sujets";
+  const titreMatiere = matieres.find((m) => m.id === matiere)?.nom ?? "Tous les sujets";
   const select = "h-10 w-full rounded-lg border border-bordure bg-white px-2.5 text-sm";
   const legende = "mb-2 text-[11px] tracking-wider text-texte-doux uppercase";
 
@@ -197,7 +192,7 @@ async function Resultats({ parametres }: { parametres: Promise<Params> }) {
         <div className="grid gap-3.5 md:grid-cols-2">
           {docs.map((d) => (
             <CarteDocument key={d.id} doc={d} cpge={nomCpge(d.cpge_id)} filiere={nomFiliere(d.filiere_id)}
-              chapitre={nomsChapitres?.find((c) => c.id === d.chapitre_id)?.nom} />
+              chapitre={d.chapitre?.nom} />
           ))}
         </div>
 
@@ -225,9 +220,9 @@ export default function Parcourir({ searchParams }: PageProps<"/parcourir">) {
         <nav aria-label="Fil d'Ariane" className="mb-5 flex gap-2 text-[13px] text-texte-doux">
           <Link href="/" className="inline-flex min-h-8 items-center">Accueil</Link><span className="flex items-center">/</span><span className="flex items-center text-texte">Parcourir</span>
         </nav>
-        <Suspense fallback={<p className="text-texte-doux">Chargement…</p>}>
+        <Chargement>
           <Resultats parametres={searchParams} />
-        </Suspense>
+        </Chargement>
       </main>
     </div>
   );

@@ -46,3 +46,60 @@ body {
   color: var(--color-texte);
   font-family: var(--font-sans);
 }
+
+/* ---------- Mouvement ----------
+   Animations courtes et utiles : retour au toucher, arrivée du contenu,
+   changement de page. Toutes coupées si le téléphone demande moins
+   d'animations (réglage d'accessibilité). */
+:root {
+  --sortie: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@layer base {
+  a, button, summary, select, input, textarea {
+    transition: color 150ms, background-color 150ms, border-color 150ms, box-shadow 150ms,
+      transform 160ms var(--sortie);
+  }
+  /* Le bouton s'enfonce légèrement sous le doigt. */
+  button:not(:disabled):active,
+  a[class*="rounded"]:active {
+    transform: scale(0.97);
+  }
+}
+.barre-du-bas a:active { transform: scale(0.92); }
+
+/* Haut de l'accueil : le texte monte en fondu, la photo se pose. */
+@keyframes monter {
+  from { opacity: 0; transform: translateY(14px); }
+}
+@keyframes poser {
+  from { opacity: 0; transform: scale(1.04); }
+}
+.entree { animation: monter 560ms var(--sortie) backwards; animation-delay: var(--delai, 0ms); }
+.entree-photo { animation: poser 900ms var(--sortie) backwards; }
+
+/* Lignes grises pendant le chargement. */
+@keyframes respirer {
+  50% { opacity: 0.55; }
+}
+.squelette { background: var(--color-vert-pale); animation: respirer 1.4s ease-in-out infinite; }
+
+/* Transitions de vue : changement de page et arrivée du contenu. */
+::view-transition { pointer-events: none; }
+@keyframes fondu { from { opacity: 0; } }
+@keyframes glisser { from { transform: translateY(10px); } }
+::view-transition-old(.page) { animation: 120ms ease-in both fondu reverse; }
+::view-transition-new(.page) { animation: 220ms ease-out 80ms both fondu, 320ms var(--sortie) both glisser; }
+::view-transition-old(.masque) { animation: 120ms ease-out both fondu reverse; }
+::view-transition-new(.revele) { animation: 200ms ease-out 100ms both fondu, 360ms var(--sortie) both glisser; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    transition-duration: 0s !important;
+  }
+  ::view-transition-old(*), ::view-transition-new(*), ::view-transition-group(*) {
+    animation-duration: 0s !important;
+  }
+}
