@@ -174,7 +174,7 @@ async function Resultats({ parametres }: { parametres: Promise<Params> }) {
               const actif = c.id === chapitre;
               return (
                 <Link key={c.id} href={lien(p, { chapitre: actif ? null : c.id })}
-                  className={`flex h-9 items-center gap-2 rounded-full px-3.5 text-[13px] ${actif ? "bg-vert font-semibold text-white" : "border border-bordure bg-white font-medium"}`}>
+                  className={`flex min-h-9 items-center gap-2 rounded-2xl px-3.5 py-1.5 text-left text-[13px] leading-tight ${actif ? "bg-vert font-semibold text-white" : "border border-bordure bg-white font-medium"}`}>
                   {c.nom}<span className={actif ? "text-texte-sur-fonce" : "text-texte-doux"}>{c.nb}</span>
                 </Link>
               );

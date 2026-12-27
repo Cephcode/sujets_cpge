@@ -53,11 +53,11 @@ export function CarteCompte({ compte }: { compte: Compte }) {
       </div>
 
       {compte.ineMasque && (
-        <div className="flex flex-wrap items-center gap-2">
-          <input value={ine} onChange={(e) => setIne(e.target.value)} placeholder="INE corrigé (N + 11 chiffres)" aria-label="INE corrigé"
-            autoComplete="off" className={`${champ} min-w-0 flex-1 sm:max-w-xs`} />
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+          <input value={ine} onChange={(e) => setIne(e.target.value)} placeholder="N suivi de 11 chiffres" aria-label="INE corrigé"
+            autoComplete="off" className={`${champ} w-full min-w-0 sm:max-w-xs sm:flex-1`} />
           <button type="button" disabled={enCours || !ine.trim()} onClick={() => agir(() => corrigerIne(compte.id, ine), "INE corrigé.")}
-            className={`${bouton} border border-bordure-champ bg-white text-vert`}>Corriger l&apos;INE</button>
+            className={`${bouton} self-start border border-bordure-champ bg-white text-vert sm:self-auto`}>Corriger l&apos;INE</button>
         </div>
       )}
 

@@ -58,7 +58,7 @@ async function Fiche({ params }: { params: PageProps<"/documents/[id]">["params"
             <BoutonPartager titre={doc.titre} />
           </div>
           <p className="mt-2 mb-2 text-base font-medium text-texte-sur-fonce">{sousTitre}</p>
-          <h1 className="text-[30px] leading-tight font-bold tracking-tight text-balance">{doc.titre}</h1>
+          <h1 className="text-[25px] leading-tight font-bold tracking-tight text-balance sm:text-[30px]">{doc.titre}</h1>
         </div>
       </section>
 

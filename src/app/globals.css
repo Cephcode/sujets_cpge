@@ -45,6 +45,7 @@
 }
 
 body {
+  overflow-wrap: break-word; /* un mot très long (adresse e-mail, lien) passe à la ligne */
   background: #ffffff;
   color: var(--color-texte);
   font-family: var(--font-sans);

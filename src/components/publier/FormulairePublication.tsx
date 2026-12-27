@@ -130,7 +130,7 @@ export function FormulairePublication({ cpges, matieres, cpgeProfil, filiereProf
         <label className={libelle}>
           Titre
           <input className={champ} value={titre} onChange={(e) => setTitre(e.target.value)} maxLength={160}
-            placeholder={genre === "sujet" ? "Ex. : Concours blanc n°2 : analyse et algèbre" : "Ex. : Rayon de convergence"} />
+            placeholder={genre === "sujet" ? "Ex. : Concours blanc n°2, algèbre" : "Ex. : Rayon de convergence"} />
         </label>
         <div className="grid gap-4 sm:grid-cols-2">
           <label className={libelle}>

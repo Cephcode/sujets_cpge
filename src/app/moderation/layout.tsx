@@ -1,11 +1,11 @@
 // Mise en page de la modération (maquette Modération) : menu avec compteurs.
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { compterAttente, roleConnecte } from "@/lib/moderation";
 import { EnteteSite } from "@/components/site/EnteteSite";
 import { BoutonDeconnexion } from "@/components/auth/BoutonDeconnexion";
+import { LienMenu } from "@/components/moderation/LienMenu";
 
 export const metadata: Metadata = { title: "Modération | Sujets CPGE", robots: { index: false } };
 
@@ -15,23 +15,27 @@ async function Menu() {
   if (!r) return null;
   const n = await compterAttente(supabase);
   const lien = (href: string, libelle: string, nb: number, alerte = false) => (
-    <Link href={href} className="flex h-10 items-center gap-2.5 rounded-lg px-3 text-sm font-medium text-texte-sur-fonce hover:bg-white/10">
+    <LienMenu href={href}>
       {libelle}
       {nb > 0 && (
-        <span className={`ml-auto rounded-full px-2 text-xs ${alerte ? "bg-jaune text-sur-jaune" : "text-white"}`}>{nb}</span>
+        <span className={`ml-auto rounded-full px-2 text-xs ${alerte ? "bg-jaune text-sur-jaune" : "bg-white/15 text-white lg:bg-transparent"}`}>{nb}</span>
       )}
-    </Link>
+    </LienMenu>
   );
+  // Téléphone : rubriques sur une ligne qui défile sur le côté, rôle et déconnexion
+  // sur une seule ligne dessous. Ordinateur : colonne à gauche.
   return (
-    <nav aria-label="Modération" className="flex flex-col gap-1 rounded-xl bg-vert-fonce p-3.5 lg:w-60 lg:flex-none">
-      {lien("/moderation", "Revue de la semaine", n.revue)}
-      {lien("/moderation/signalements", "Signalements", n.signalements, true)}
-      {lien("/moderation/chapitres", "Chapitres à vérifier", n.chapitres)}
-      {r.role === "administrateur" && lien("/moderation/comptes", "Comptes et rôles", 0)}
-      <span className="mt-2 border-t border-white/15 px-3 pt-3 text-xs text-texte-sur-fonce">
-        {r.role === "administrateur" ? "Administrateur" : "Modérateur"}
-      </span>
-      <BoutonDeconnexion variante="sur-fonce" />
+    <nav aria-label="Modération" className="flex min-w-0 flex-col gap-1.5 rounded-xl bg-vert-fonce p-2 lg:w-60 lg:flex-none lg:gap-1 lg:p-3.5">
+      <div data-defile="oui" className="-mx-2 flex gap-1 overflow-x-auto px-2 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0">
+        {lien("/moderation", "Revue de la semaine", n.revue)}
+        {lien("/moderation/signalements", "Signalements", n.signalements, true)}
+        {lien("/moderation/chapitres", "Chapitres à vérifier", n.chapitres)}
+        {r.role === "administrateur" && lien("/moderation/comptes", "Comptes et rôles", 0)}
+      </div>
+      <div className="flex items-center justify-between border-t border-white/15 pt-1 lg:mt-2 lg:flex-col lg:items-stretch lg:pt-3">
+        <span className="px-3 text-xs text-texte-sur-fonce">{r.role === "administrateur" ? "Administrateur" : "Modérateur"}</span>
+        <BoutonDeconnexion variante="sur-fonce" />
+      </div>
     </nav>
   );
 }

@@ -9,9 +9,9 @@ import { compterAttente, roleConnecte } from "@/lib/moderation";
 // Boutons de compte : contour vert sur fond blanc, à côté du bouton plein « Publier ».
 const BOUTON_COMPTE =
   "flex h-10 items-center gap-1.5 rounded-lg border-2 border-vert bg-white px-3 text-sm font-semibold text-vert hover:bg-vert-pale";
-const icone = (d: string, className = "") => (
+const icone = (d: string) => (
   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"
-    strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={`flex-none ${className}`}>
+    strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="flex-none">
     <path d={d} />
   </svg>
 );
@@ -27,7 +27,9 @@ export async function LienCompte() {
       <>
         {role && (
           <Link href="/moderation" className="flex h-10 items-center gap-1.5 rounded-lg bg-vert-pale px-3 text-sm font-semibold text-vert hover:bg-menthe">
-            Modération
+            {/* Sous 360 px : le bouclier seul (le nom reste lu par les lecteurs d'écran). */}
+            <span className="min-[360px]:hidden">{icone("M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z")}</span>
+            <span className="max-[359px]:sr-only">Modération</span>
             {attente > 0 && <span className="rounded-full bg-jaune px-2 text-xs font-bold text-sur-jaune">{attente}</span>}
           </Link>
         )}
@@ -40,8 +42,7 @@ export async function LienCompte() {
   }
   return (
     <Link href="/connexion" className={BOUTON_COMPTE}>
-      {/* Icône masquée sur petit écran pour tenir sur une ligne avec « Publier ». */}
-      {icone("M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H4", "hidden sm:block")}
+      {icone("M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H4")}
       Se connecter
     </Link>
   );
@@ -65,7 +66,8 @@ export function EnteteSite({ recherche = "" }: { recherche?: string }) {
         </form>
         <div className="ml-auto flex items-center gap-2">
           <Suspense fallback={null}><LienCompte /></Suspense>
-          <Link href="/publier" className="flex h-10 items-center gap-1.5 rounded-lg bg-vert px-3 text-sm sm:gap-2 sm:px-4 font-semibold text-white">
+          {/* Sur téléphone et tablette, « Publier » est dans la barre du bas. */}
+          <Link href="/publier" className="hidden h-10 items-center gap-2 rounded-lg bg-vert px-4 text-sm lg:flex font-semibold text-white">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"
               strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
             Publier

@@ -156,6 +156,7 @@ npm run dev                      # site local sur http://localhost:3000
 npm run build && npm run lint
 npm run verifier:supabase        # connexion à Supabase (n'affiche aucun secret)
 npm run verifier:stockage        # tests du bucket documents (crée puis supprime ses données)
+npm run controle:largeur -- http://localhost:3131   # aucune page ne déborde à 320/360/390/412 px (CAPTURES=dossier pour des captures)
 supabase migration new <nom>     # nouvelle migration dans supabase/migrations/
 supabase db push --linked --dry-run   # voir ce qui serait appliqué
 supabase db push --linked        # appliquer (avec l'accord du responsable du projet ; pas de mot de passe demandé)

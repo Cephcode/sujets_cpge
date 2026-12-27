@@ -22,7 +22,8 @@
     "tester:moderation": "node --env-file=.env scripts/tester-moderation.mjs",
     "tester:administration": "node --env-file=.env scripts/tester-administration.mjs",
     "tester:tout": "bash scripts/tout-tester.sh",
-    "controle:qualite": "node --env-file=.env scripts/controle-qualite.mjs"
+    "controle:qualite": "node --env-file=.env scripts/controle-qualite.mjs",
+    "controle:largeur": "node --env-file=.env scripts/controle-largeur.mjs"
   },
   "dependencies": {
     "@cantoo/pdf-lib": "^2.11.1",
