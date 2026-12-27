@@ -52,6 +52,8 @@ try {
 
   chrome = await lancerChrome(site);
   const { aller, attendreQue, remplir, cliquerTexte, texte, js } = chrome;
+  // Attendre que React ait pris la main (hydratation) avant d'agir sur un champ contrôlé.
+  const pret = async () => { await attendreQue(`document.readyState === "complete"`, 15000, "page prête"); await new Promise((r) => setTimeout(r, 1200)); };
   await aller("/connexion");
   await attendreQue(`!!document.querySelector('input[name="mot_de_passe"]')`, 15000, "connexion");
   await remplir('input[name="email"]', email);
@@ -74,6 +76,7 @@ try {
   // --- Modifier un document vérifié : il repasse en revue
   await aller(`/mon-espace/documents/${d2.id}/modifier`);
   await attendreQue(`!!document.querySelector('input[name="titre"]')`, 15000, "formulaire de modification");
+  await pret();
   verifier((await texte()).includes("repassera en revue"), "avertissement : un document vérifié repassera en revue");
   await remplir('input[name="titre"]', "DS n°2 : électrostatique");
   await remplir('select[name="matiere"]', "physique");
@@ -92,15 +95,18 @@ try {
   // --- Modifier le profil (passage en 2e année)
   await aller("/mon-espace/profil");
   await attendreQue(`!!document.querySelector('select[name="filiere"]')`, 15000, "formulaire de profil");
+  await pret();
   t = await texte();
   verifier(t.includes(`••••••${ine.slice(-4)}`) && !(await js("document.documentElement.outerHTML")).includes(ine), "profil : INE masqué et non modifiable");
   await remplir('select[name="filiere"]', "mp");
   await cliquerTexte("button", "Enregistrer");
-  await attendreQue(`location.pathname === "/mon-espace"`, 20000, "retour à Mon espace");
+  await attendreQue(`location.pathname === "/mon-espace" && document.body.innerText.includes("Votre profil est à jour")`, 20000, "retour à Mon espace");
   const { data: p } = await admin.from("profils").select("filiere_id").eq("id", userId).single();
   verifier(p.filiere_id === "mp" && (await texte()).includes("Votre profil est à jour"), "profil modifié (MPSI → MP) avec message de confirmation");
 
   // --- Supprimer un document : la ligne et les fichiers disparaissent
+  await attendreQue(`document.body.innerText.includes("DS n°1 à vérifier")`, 15000, "liste chargée");
+  await pret();
   await cliquerTexte("button", "Supprimer DS n°1 à vérifier");
   await attendreQue(`!document.body.innerText.includes("DS n°1 à vérifier")`, 20000, "disparition du document");
   const { data: reste } = await admin.from("documents").select("id").eq("id", d1.id);

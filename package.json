@@ -19,7 +19,8 @@
     "verifier:parcourir": "node --env-file=.env scripts/verifier-parcourir.mjs",
     "tester:espace": "node --env-file=.env scripts/tester-espace-navigateur.mjs",
     "tester:signalements": "node --env-file=.env scripts/tester-signalements.mjs",
-    "tester:moderation": "node --env-file=.env scripts/tester-moderation.mjs"
+    "tester:moderation": "node --env-file=.env scripts/tester-moderation.mjs",
+    "tester:administration": "node --env-file=.env scripts/tester-administration.mjs"
   },
   "dependencies": {
     "@cantoo/pdf-lib": "^2.11.1",

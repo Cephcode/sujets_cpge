@@ -104,6 +104,11 @@ Fonctionnement :
   restaurer = fichiers remis en place, même lien ; retirer), `/moderation/chapitres` (valider,
   renommer, fusionner). Un modérateur arrive sur `/moderation` à la connexion ; l'en-tête affiche
   « Modération » et le nombre d'éléments en attente.
+- **Administration** (`/moderation/comptes`, administrateurs seulement) : recherche par nom, e-mail
+  ou INE exact (INE affichés masqués), rôles, mot de passe temporaire (comptes e-mail seulement,
+  montré une fois), correction d'INE, suppression de compte (fichiers puis compte ; ni soi-même,
+  ni un administrateur sans retirer son rôle). L'élève peut changer lui-même son mot de passe
+  dans « Modifier mon profil » (comptes e-mail, sans e-mail envoyé).
 - **Filière obligatoire** à la publication (et dans le profil). EPO : MPSI, PCSI, BCPST 1 / MP, PC,
   BCPST 2. 2iE : MP2I / MPI. INSUP : MPSI, BCPST 1 / MP, BCPST 2. MENAPLN : MPSI / MP.
 - **Chapitres** : pas de liste préétablie. Saisie avec suggestions (filtrage sur le téléphone,
