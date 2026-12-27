@@ -129,6 +129,10 @@ Fonctionnement :
 
 ## Design
 
+Photo de l'accueil : élèves aux « 72 heures des CPGE » (scène de 2iE), crédit « Inoova Studio ».
+Ajoutée au dépôt public le 27/12/2026 avec l'accord du responsable du projet (photo d'une activité
+du bureau, déjà publiée sur Facebook, accords obtenus). Versions WebP : `public/accueil/` (61 Ko et 141 Ko).
+
 Maquette (lien public) : https://claude.ai/artifact/TiYssRR2a5n6HbyZYcuhdP (pas de dossier local).
 Police Archivo. Couleurs : vert principal `#0E5A3A`, vert foncé `#0B3B2A`, vert moyen `#157A4B`,
 menthe `#BFE3CB`, vert pâle `#E3F1E7`, jaune `#F4C44E`, texte `#12211B`. L'accueil et les écrans

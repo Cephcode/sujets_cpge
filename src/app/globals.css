@@ -23,6 +23,7 @@
   --color-bordure-carte: #b8c6bd; /* contour des cartes à choisir (CPGE) */
   --color-texte-sur-fonce: #cfe5d8; /* texte secondaire sur fond vert foncé */
   --color-fond: #f5f7f4;        /* fond des écrans ordinateur */
+  --color-fond-photo: #c9d9cf;  /* fond en attendant la photo de l'accueil */
   --color-fond-depot: #f9fbf9;  /* zone de dépôt de fichier */
   --color-fond-avertissement: #fffbf0; /* encadré « Vouliez-vous dire ? » */
   --color-alerte: #9a3412;      /* « Signaler », « Retirer » */

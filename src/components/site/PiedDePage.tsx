@@ -24,6 +24,7 @@ export function PiedDePage() {
             <Link href="/charte#signaler" className="text-white">Signaler un contenu</Link>
             <Link href="/confidentialite" className="text-white">Confidentialité</Link>
             <a href="mailto:sujets.cpge.bf@gmail.com" className="text-white">Contact</a>
+            <span>Photo : Inoova Studio</span>
           </span>
         </div>
       </div>

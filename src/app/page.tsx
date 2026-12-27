@@ -88,8 +88,8 @@ export default function Accueil() {
         </div>
       </header>
 
-      <section className="bg-vert-pale">
-        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 pt-5 pb-7 lg:gap-5 lg:py-20">
+      <section className="bg-vert-pale lg:flex lg:items-stretch">
+        <div className="flex flex-col gap-3 px-4 pt-5 pb-7 lg:flex-[1_1_560px] lg:justify-center lg:gap-5 lg:py-20 lg:pr-14 lg:pl-[max(1rem,calc((100vw-72rem)/2+1rem))]">
           <h1 className="max-w-3xl text-[33px] leading-[1.12] font-bold tracking-tight text-balance lg:text-[52px]">
             Les sujets de prépa du Burkina, partagés par les élèves.
           </h1>
@@ -109,6 +109,20 @@ export default function Accueil() {
           </form>
           <Suspense fallback={null}><RappelInscription /></Suspense>
         </div>
+        {/* Photo de la maquette (72 heures des CPGE, scène de 2iE), accord du bureau. */}
+        <figure className="relative h-[226px] overflow-hidden bg-fond-photo lg:h-auto lg:min-h-[440px] lg:flex-[1_1_460px]">
+          {/* eslint-disable-next-line @next/next/no-img-element -- deux tailles WebP préparées à l'avance (srcset) */}
+          <img
+            src="/accueil/eleves-72h-cpge-800.webp"
+            srcSet="/accueil/eleves-72h-cpge-800.webp 800w, /accueil/eleves-72h-cpge-1400.webp 1400w"
+            sizes="(min-width: 1024px) 45vw, 100vw"
+            width={1400}
+            height={933}
+            alt="Élèves des CPGE réunis sur la scène de 2iE lors des 72 heures des CPGE"
+            decoding="async"
+            className="absolute inset-0 h-[115%] w-full object-cover object-top saturate-[0.9]"
+          />
+        </figure>
       </section>
 
       <section aria-label="Choisir son établissement" className="border-b border-bordure">
