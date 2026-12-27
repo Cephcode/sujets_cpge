@@ -12,6 +12,7 @@
   --color-menthe: #bfe3cb;
   --color-vert-pale: #e3f1e7;   /* fonds légers, bouton secondaire */
   --color-jaune: #f4c44e;       /* accent */
+  --color-sur-jaune: #3d2a00;   /* texte sur fond jaune */
   --color-texte: #12211b;
 
   /* Neutres repris de la maquette */

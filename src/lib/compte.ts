@@ -34,6 +34,7 @@ export async function lireEtatCompte(supabase: SupabaseClient): Promise<EtatComp
 // Les modérateurs et administrateurs en sont dispensés (pas besoin d'INE pour gérer).
 export async function destinationApresConnexion(supabase: SupabaseClient, suivant: string): Promise<string> {
   const etat = await lireEtatCompte(supabase);
+  if (etat.role && suivant === "/") return "/moderation"; // ce qui attend le modérateur
   if (!etat.connecte || etat.profilComplet || etat.role) return suivant;
   return suivant === "/" ? "/profil" : `/profil?suivant=${encodeURIComponent(suivant)}`;
 }
