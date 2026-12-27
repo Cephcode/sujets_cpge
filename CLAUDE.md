@@ -107,8 +107,9 @@ Fonctionnement :
   images. On envoie toujours le plus léger. Aperçu et poids avant publication. Avertir au-delà de
   5 Mo. Word refusé : demander d'exporter en PDF. Fichiers de test dans `test-docs/` (ignoré).
 - **Premiers administrateurs** : sujets.cpge.bf@gmail.com (permanent) et le compte Google personnel
-  du responsable du projet (pendant le développement, à retirer à la remise). Attribution en phase 2, par une
-  requête ponctuelle (pas dans une migration commitée : e-mails personnels).
+  du responsable du projet (pendant le développement, à retirer à la remise). **Attribués le
+  27/12/2026** par une requête ponctuelle (`supabase db query`), volontairement absente des
+  migrations commitées. Ces comptes n'ont pas de profil élève : ils administrent mais ne publient pas.
 - **Anti-mise en veille** : table `public.maintien` (RLS sans règle), route `/api/maintien`
   protégée par `CRON_SECRET`, Cron Job Vercel `0 6 * * *` (une fois par jour, dans l'heure).
   Contrôle : `dernier_passage` doit dater de moins de 24 h.
