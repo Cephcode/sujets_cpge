@@ -15,23 +15,34 @@ export type DonneesDocument = {
   annee: string;
   fichier: { chemin: string; taille: number; pages: number };
   corrige?: { chemin: string; taille: number };
+  apercu?: string; // vignette WebP dans le bucket « apercus »
   charte: boolean;
 };
 
 const CHEMIN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.pdf$/;
+const CHEMIN_APERCU = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.webp$/;
 const TYPES = ["concours_blanc", "ds", "dm", "interrogation"];
 
-// Le type déclaré par le navigateur ne suffit pas : on lit les 5 premiers octets
-// du fichier (bucket public) et on exige la signature « %PDF- ».
-async function estUnPdf(chemin: string): Promise<boolean> {
-  const url = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/documents/${chemin}`;
+// Le type déclaré par le navigateur ne suffit pas : on lit les premiers octets du
+// fichier (bucket public) et on exige sa signature : « %PDF- » pour un PDF,
+// « RIFF....WEBP » pour la vignette.
+async function premiersOctets(bucket: string, chemin: string): Promise<Uint8Array | null> {
+  const url = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/${bucket}/${chemin}`;
   try {
-    const r = await fetch(url, { headers: { Range: "bytes=0-4" }, cache: "no-store" });
-    if (!r.ok) return false;
-    return new TextDecoder().decode(await r.arrayBuffer()).startsWith("%PDF-");
+    const r = await fetch(url, { headers: { Range: "bytes=0-11" }, cache: "no-store" });
+    return r.ok ? new Uint8Array(await r.arrayBuffer()) : null;
   } catch {
-    return false;
+    return null;
   }
+}
+async function estUnPdf(chemin: string): Promise<boolean> {
+  const o = await premiersOctets("documents", chemin);
+  return !!o && new TextDecoder().decode(o.slice(0, 5)) === "%PDF-";
+}
+async function estUnWebp(chemin: string): Promise<boolean> {
+  const o = await premiersOctets("apercus", chemin);
+  const t = o ? new TextDecoder().decode(o) : "";
+  return t.startsWith("RIFF") && t.slice(8, 12) === "WEBP";
 }
 
 export async function enregistrerDocument(d: DonneesDocument): Promise<{ id?: string; erreur?: string }> {
@@ -43,14 +54,19 @@ export async function enregistrerDocument(d: DonneesDocument): Promise<{ id?: st
   const erreurAnnee = verifierAnnee(d.annee ?? "");
   if (erreurAnnee) return { erreur: erreurAnnee };
   if (!d.charte) return { erreur: "Vous devez accepter la charte d'utilisation." };
-  if (!CHEMIN.test(d.fichier?.chemin ?? "") || (d.corrige && !CHEMIN.test(d.corrige.chemin)))
+  if (!CHEMIN.test(d.fichier?.chemin ?? "") || (d.corrige && !CHEMIN.test(d.corrige.chemin))
+      || (d.apercu && !CHEMIN_APERCU.test(d.apercu)))
     return { erreur: "Fichier invalide. Recommencez l'envoi." };
 
   const supabase = await createClient();
   const { data: session } = await supabase.auth.getClaims();
   if (!session?.claims?.sub) return { erreur: "Votre session a expiré. Reconnectez-vous." };
 
-  const verifs = await Promise.all([estUnPdf(d.fichier.chemin), d.corrige ? estUnPdf(d.corrige.chemin) : true]);
+  const verifs = await Promise.all([
+    estUnPdf(d.fichier.chemin),
+    d.corrige ? estUnPdf(d.corrige.chemin) : true,
+    d.apercu ? estUnWebp(d.apercu) : true,
+  ]);
   if (!verifs.every(Boolean)) return { erreur: "Le fichier envoyé n'est pas un PDF valide." };
 
   const { data, error } = await supabase
@@ -69,6 +85,7 @@ export async function enregistrerDocument(d: DonneesDocument): Promise<{ id?: st
       fichier_pages: d.fichier.pages,
       corrige_chemin: d.corrige?.chemin ?? null,
       corrige_taille: d.corrige?.taille ?? null,
+      apercu_chemin: d.apercu ?? null,
     })
     .select("id")
     .single();

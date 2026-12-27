@@ -64,6 +64,7 @@ export function FormulairePublication({ cpges, matieres, cpgeProfil, filiereProf
     if (probleme) return setEtat({ erreur: probleme });
     const supabase = createClient();
     const envoyes: string[] = [];
+    let apercuEnvoye: string | undefined;
     const envoyer = async (r: Resultat) => {
       const chemin = `${crypto.randomUUID()}.pdf`; // nom aléatoire : jamais de nom ni d'INE
       const { error } = await supabase.storage.from("documents")
@@ -76,6 +77,13 @@ export function FormulairePublication({ cpges, matieres, cpgeProfil, filiereProf
       setEtat({ enCours: "Envoi du fichier…" });
       const cheminSujet = await envoyer(sujet!);
       const cheminCorrige = corrige ? (setEtat({ enCours: "Envoi du corrigé…" }), await envoyer(corrige)) : undefined;
+      if (sujet!.apercu) {
+        // Vignette de la 1re page : facultative, une erreur ici ne bloque pas la publication.
+        const chemin = `${crypto.randomUUID()}.webp`;
+        const { error } = await supabase.storage.from("apercus")
+          .upload(chemin, sujet!.apercu, { contentType: "image/webp", cacheControl: "3600", upsert: false });
+        if (!error) apercuEnvoye = chemin;
+      }
       setEtat({ enCours: "Enregistrement…" });
       const r = await enregistrerDocument({
         genre, titre, cpge, filiere, matiere, annee, charte,
@@ -83,12 +91,14 @@ export function FormulairePublication({ cpges, matieres, cpgeProfil, filiereProf
         chapitre: genre === "exercice" ? chapitre!.id : undefined,
         fichier: { chemin: cheminSujet, taille: sujet!.poidsApres, pages: sujet!.pages },
         corrige: cheminCorrige ? { chemin: cheminCorrige, taille: corrige!.poidsApres } : undefined,
+        apercu: apercuEnvoye,
       });
       if (r.erreur) throw new Error(r.erreur);
       router.push(`/publier/merci?titre=${encodeURIComponent(titre.trim())}`);
     } catch (err) {
       // Les fichiers envoyés pour une publication ratée sont supprimés.
       if (envoyes.length) await supabase.storage.from("documents").remove(envoyes);
+      if (apercuEnvoye) await supabase.storage.from("apercus").remove([apercuEnvoye]);
       setEtat({ erreur: err instanceof Error ? err.message : "La publication a échoué. Réessayez." });
     }
   }

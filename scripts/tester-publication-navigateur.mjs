@@ -154,6 +154,11 @@ try {
       const debut = new TextDecoder().decode((await r.arrayBuffer()).slice(0, 5));
       verifier(r.ok && debut === "%PDF-", `le ${nom} est lisible par son lien public et c'est un vrai PDF`);
     }
+    const v = d.apercu_chemin ? await fetch(`${url}/storage/v1/object/public/apercus/${d.apercu_chemin}`) : null;
+    const octets = v?.ok ? new Uint8Array(await v.arrayBuffer()) : new Uint8Array();
+    const sig = new TextDecoder().decode(octets.slice(0, 12));
+    verifier(v?.ok && sig.startsWith("RIFF") && sig.slice(8, 12) === "WEBP", "la vignette WebP est enregistrée et lisible publiquement",
+      `${(octets.length / 1024).toFixed(0)} Ko`);
   }
 
   // --- 2. Exercice avec création de chapitre.
@@ -201,10 +206,12 @@ try {
   chrome.kill(); await ferme;
   rmSync(profil, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 });
   if (userId) {
-    const { data: docs } = await admin.from("documents").select("fichier_chemin, corrige_chemin, chapitre_id").eq("auteur_id", userId);
+    const { data: docs } = await admin.from("documents").select("fichier_chemin, corrige_chemin, apercu_chemin, chapitre_id").eq("auteur_id", userId);
+    const apercus = (docs ?? []).map((x) => x.apercu_chemin).filter(Boolean);
     const fichiers = (docs ?? []).flatMap((x) => [x.fichier_chemin, x.corrige_chemin]).filter(Boolean);
     await admin.auth.admin.deleteUser(userId); // supprime aussi les documents (cascade)
     if (fichiers.length) await admin.storage.from("documents").remove(fichiers);
+    if (apercus.length) await admin.storage.from("apercus").remove(apercus);
     await admin.from("chapitres").delete().eq("nom", chapitreNom);
     // Fichiers envoyés par le compte mais non rattachés (publication ratée) :
     const { data: orphelins } = await admin.storage.from("documents").list("", { limit: 1000 });
