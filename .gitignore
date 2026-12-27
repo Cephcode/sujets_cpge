@@ -37,3 +37,6 @@ supabase/.env
 
 # Documents de test et images privées : ne jamais les publier (dépôt public)
 /test-docs/
+
+# Fichiers d'identifiants Google OAuth téléchargés depuis Google Cloud
+client_secret*.json
